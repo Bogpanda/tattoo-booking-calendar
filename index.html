@@ -244,14 +244,14 @@
     --art-holiday-pill-text: #f7e4a8;
   }
 
-  /* 1/6 滿版封面區塊：貼齊畫布最上緣、左右滿版，高度精準佔畫布 1/6 (16.6667%) */
+  /* 滿版封面區塊：貼齊畫布最上緣、左右滿版，依附圖比例佔畫布高度 19.5% */
   .art-cover-banner {
     position: absolute !important;
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
-    height: 16.6667% !important;
+    height: 19.5% !important;
     margin: 0 !important;
     padding: 0 !important;
     z-index: 2;
@@ -263,32 +263,32 @@
   .art-cover-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .art-cover-scrim {
     position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(16, 26, 36, .34) 0%, rgba(16, 26, 36, .48) 100%);
+    background: linear-gradient(180deg, rgba(16, 26, 36, .24) 0%, rgba(16, 26, 36, .38) 100%);
   }
 
-  /* Logo 往下移動，更接近月份文字 */
+  /* Logo 與月份標題比例配置 */
   .art-top,
   .art-month { position: relative; z-index: 3; }
   .art-top {
     text-align: center;
     flex: 0 0 auto;
     line-height: 0;
-    margin-top: 2.2%;
-    margin-bottom: -1.4%;
+    margin-top: 1.8%;
+    margin-bottom: -1.6%;
   }
   .art-brand { font: italic clamp(19px, 3vw, 30px)/1.1 "Times New Roman", Georgia, serif; letter-spacing: .06em; }
   .art-month {
     margin: 0 0 4.6%;
     text-align: center;
-    font: 500 clamp(21px, 4.8vw, 30px)/1.12 "Times New Roman", Georgia, serif;
-    letter-spacing: .12em;
+    font: 500 clamp(22px, 5.2vw, 32px)/1.1 "Times New Roman", Georgia, serif;
+    letter-spacing: .09em;
     color: var(--art-title);
   }
 
-  /* 有封面圖時：Logo 往下靠近月份文字，兩者一起穩穩壓在 1/6 封面圖內 */
+  /* 有封面圖時：依附圖比例，Logo 置於封面中段上方、月份緊接壓在下方 */
   .artboard.has-cover { padding-top: 0 !important; }
   .artboard.story.has-cover .art-top {
-    height: 10.6%;
+    height: 13.6%;
     margin-top: 0;
     margin-bottom: 0;
     display: flex;
@@ -297,21 +297,25 @@
     padding-bottom: 0;
   }
   .artboard.has-cover .art-logo {
-    max-height: 76%;
+    max-width: 118px;
+    max-height: 78%;
     width: auto;
+    height: auto;
     filter: brightness(0) invert(1);
     opacity: .96 !important;
   }
   .artboard.story.has-cover .art-month {
-    height: 6.0667%;
+    height: 5.9%;
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding-top: 1px;
-    margin: 0 0 4.2% 0 !important;
+    padding-top: 0;
+    margin: -0.6% 0 4.2% 0 !important;
+    font-size: clamp(23px, 5.5vw, 33px);
+    letter-spacing: .09em;
     color: #ffffff !important;
-    text-shadow: 0 1px 10px rgba(15, 25, 36, .42);
-    line-height: 1.02;
+    text-shadow: 0 2px 12px rgba(15, 25, 36, .48);
+    line-height: 1;
   }
 
   /* 深色主題（曜石黑）自動反白 Logo，讓深底白字一致協調 */
@@ -784,9 +788,9 @@
 
     <section class="panel">
       <h2>封面圖、Logo 與匯出</h2>
-      <label class="field"><span>上傳當月封面圖（1/6 滿版，Logo 與月份反白壓在圖上）</span><input id="coverUpload" class="file-input" type="file" accept="image/*"></label>
+      <label class="field"><span>上傳當月封面圖（頂部滿版封面，Logo 與月份反白壓在圖上）</span><input id="coverUpload" class="file-input" type="file" accept="image/*"></label>
       <div class="actions"><button id="removeCoverBtn" type="button">移除當月封面圖</button></div>
-      <p class="hint">封面圖為頂部 1/6 左右滿版矩形，Logo 與月份會一起反白壓在圖片上方，並依「目前選擇的年份與月份」獨立儲存；切換其他月份時會保留原圖。</p>
+      <p class="hint">封面圖為頂部左右滿版矩形，Logo 與月份會一起反白壓在圖片上方，並依「目前選擇的年份與月份」與該月專屬配色、模板一起獨立儲存；切換其他月份時會完整保留原設定。</p>
 
       <label class="field"><span>上傳 Logo（自動嘗試去除白色背景）</span><input id="logoUpload" class="file-input" type="file" accept="image/*"></label>
       <div class="actions"><button id="resetLogoBtn" type="button">恢復範例 Logo</button><button id="hideLogoBtn" type="button">隱藏 Logo</button></div>
@@ -1133,6 +1137,9 @@
       datesB: datesB.value,
       datesC: datesC.value,
       coverImage: currentCoverUrl,
+      colorTheme: colorThemeSelect.value,
+      template: templateSelect.value,
+      showHolidays: showHolidaysToggle.checked,
       crossedOut: Array.from(document.querySelectorAll(".slot input")).map(function (el, index) { return el.checked ? index : -1; }).filter(function (index) { return index >= 0; })
     };
   }
@@ -1163,6 +1170,9 @@
       datesB.value = saved.datesB == null ? "" : saved.datesB;
       datesC.value = saved.datesC == null ? "" : saved.datesC;
       applyCoverImage(typeof saved.coverImage === "string" ? saved.coverImage : "");
+      if (saved.colorTheme) setColorTheme(saved.colorTheme);
+      if (saved.template) setTemplate(saved.template);
+      if (saved.showHolidays != null) setShowHolidays(saved.showHolidays);
     } else {
       updateMonthTitle();
       timeA.value = "13:00";
@@ -1346,7 +1356,7 @@
     var reader = new FileReader();
     reader.onload = function (event) {
       applyCoverImage(String(event.target.result || ""));
-      status.textContent = "已套用 " + currentYear + " 年 " + currentMonth + " 月 1/6 滿版封面圖，Logo 與月份已反白壓在圖上。";
+      status.textContent = "已套用 " + currentYear + " 年 " + currentMonth + " 月滿版封面圖，Logo 與月份已反白壓在圖上。";
       scheduleSave();
     };
     reader.onerror = function () { status.textContent = "封面圖片讀取失敗，請重新選擇。"; };
@@ -1392,27 +1402,38 @@
     image.src = sourceUrl;
   }
 
-  /* 匯出 JPG 時將 Logo 轉為純白像素，避免 html2canvas 忽略 CSS filter 導致反白失效 */
-  function createWhiteLogoDataUrl(sourceUrl) {
+  /* 匯出 JPG 時預先將 Logo 轉為穩定 PNG Data URL（並依需要繪製純白反白像素），避免 html2canvas 漏繪或反白失效 */
+  function prepareExportLogoDataUrl(sourceUrl, makeWhite) {
     return new Promise(function (resolve) {
+      if (!sourceUrl) { resolve(""); return; }
       var image = new Image();
+      image.crossOrigin = "anonymous";
       image.onload = function () {
+        var w = image.naturalWidth || image.width || 240;
+        var h = image.naturalHeight || image.height || 240;
         var canvas = document.createElement("canvas");
-        canvas.width = image.naturalWidth || image.width || 200;
-        canvas.height = image.naturalHeight || image.height || 200;
+        canvas.width = w;
+        canvas.height = h;
         var ctx = canvas.getContext("2d");
-        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-        var frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
-        var pixels = frame.data;
-        for (var i = 0; i < pixels.length; i += 4) {
-          if (pixels[i + 3] > 0) {
-            pixels[i] = 255;
-            pixels[i + 1] = 255;
-            pixels[i + 2] = 255;
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(image, 0, 0, w, h);
+        if (makeWhite) {
+          var frame = ctx.getImageData(0, 0, w, h);
+          var pixels = frame.data;
+          for (var i = 0; i < pixels.length; i += 4) {
+            if (pixels[i + 3] > 0) {
+              pixels[i] = 255;
+              pixels[i + 1] = 255;
+              pixels[i + 2] = 255;
+            }
           }
+          ctx.putImageData(frame, 0, 0);
         }
-        ctx.putImageData(frame, 0, 0);
-        resolve(canvas.toDataURL("image/png"));
+        try {
+          resolve(canvas.toDataURL("image/png"));
+        } catch (e) {
+          resolve(sourceUrl);
+        }
       };
       image.onerror = function () { resolve(sourceUrl); };
       image.src = sourceUrl;
@@ -1537,9 +1558,9 @@
     warningText.value = state.warningText == null ? "目前單日只接待一位客人 請見諒" : state.warningText;
     document.getElementById("artWarningText").textContent = warningText.value;
 
-    setTemplate(state.template || "circle-date");
-    setColorTheme(state.colorTheme || "ice-blue");
-    setShowHolidays(state.showHolidays == null ? true : state.showHolidays);
+    setTemplate((currentMonthState && currentMonthState.template) || state.template || "circle-date");
+    setColorTheme((currentMonthState && currentMonthState.colorTheme) || state.colorTheme || "ice-blue");
+    setShowHolidays((currentMonthState && currentMonthState.showHolidays != null) ? currentMonthState.showHolidays : (state.showHolidays == null ? true : state.showHolidays));
 
     if (state.logo && typeof state.logo === "string" && state.logo.indexOf("data:image/") === 0) {
       currentLogoUrl = state.logo;
@@ -1578,7 +1599,10 @@
       var hasCover = artboard.classList.contains("has-cover");
       var isDarkTheme = colorThemeSelect.value === "obsidian";
       var needWhiteLogo = hasCover || isDarkTheme;
-      var whiteLogoUrl = needWhiteLogo ? await createWhiteLogoDataUrl(currentLogoUrl) : "";
+      var logoVisible = artLogo.style.display !== "none";
+      var activeLogoSrc = currentLogoUrl || artLogo.currentSrc || artLogo.src || "";
+      var exportLogoUrl = logoVisible ? await prepareExportLogoDataUrl(activeLogoSrc, needWhiteLogo) : "";
+      var logoRect = logoVisible ? artLogo.getBoundingClientRect() : null;
       var activeBg = themeBgColors[colorThemeSelect.value] || "#f7fbfe";
 
       var rendered = await window.html2canvas(target, {
@@ -1598,12 +1622,34 @@
             cloned.style.height = sourceHeight + "px";
             cloned.style.maxWidth = "none";
             cloned.style.transform = "none";
-            if (needWhiteLogo && whiteLogoUrl) {
-              var clonedLogo = clonedDoc.getElementById("artLogo");
-              if (clonedLogo) {
-                clonedLogo.src = whiteLogoUrl;
+            var clonedTop = clonedDoc.querySelector(".art-top");
+            if (clonedTop) {
+              clonedTop.style.position = "relative";
+              clonedTop.style.zIndex = "5";
+            }
+            var clonedMonth = clonedDoc.getElementById("artMonth");
+            if (clonedMonth) {
+              clonedMonth.style.position = "relative";
+              clonedMonth.style.zIndex = "5";
+            }
+            var clonedLogo = clonedDoc.getElementById("artLogo");
+            if (clonedLogo) {
+              if (!logoVisible) {
+                clonedLogo.style.display = "none";
+              } else {
+                if (exportLogoUrl) clonedLogo.src = exportLogoUrl;
+                clonedLogo.style.display = "block";
+                clonedLogo.style.visibility = "visible";
+                clonedLogo.style.position = "relative";
+                clonedLogo.style.zIndex = "6";
                 clonedLogo.style.filter = "none";
-                clonedLogo.style.opacity = hasCover ? "0.96" : "0.85";
+                clonedLogo.style.opacity = hasCover ? "0.96" : (isDarkTheme ? "0.85" : "0.55");
+                if (logoRect && logoRect.width > 0 && logoRect.height > 0) {
+                  clonedLogo.style.width = Math.round(logoRect.width) + "px";
+                  clonedLogo.style.height = Math.round(logoRect.height) + "px";
+                  clonedLogo.style.maxWidth = "none";
+                  clonedLogo.style.maxHeight = "none";
+                }
               }
             }
           }
