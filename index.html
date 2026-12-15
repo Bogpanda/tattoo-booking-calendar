@@ -1,4 +1,4 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
@@ -64,16 +64,13 @@ html_content = """<!DOCTYPE html>
   .artboard.has-bg::after { background: rgba(250,253,255,.76); }
   .artboard > * { position: relative; z-index: 2; }
 
-  /* 1/6 滿版封面區塊：貼齊畫布最上緣、左右滿版（0 至 100% 寬度），高度精準佔畫布 1/6 (16.6667%) */
+  /* 頂部封面矩形區塊（約畫布 1/6 高度，壓在 Logo 與月份標題下方） */
   .art-cover-banner {
-    position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    height: 16.6667% !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 16.8%;
     z-index: 2;
     pointer-events: none;
     overflow: hidden;
@@ -92,10 +89,10 @@ html_content = """<!DOCTYPE html>
   .art-cover-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(16, 26, 36, .34) 0%, rgba(16, 26, 36, .48) 100%);
+    background: linear-gradient(180deg, rgba(16, 26, 36, .34) 0%, rgba(16, 26, 36, .46) 100%);
   }
 
-  /* 確保頂部 Logo 與月份標題完全壓在 1/6 滿版封面圖片上方（z-index: 3） */
+  /* 確保頂部文字與 Logo 疊加在封面區塊之上（z-index: 3） */
   .art-top,
   .art-month {
     position: relative;
@@ -107,42 +104,29 @@ html_content = """<!DOCTYPE html>
   .art-month { margin: 0 0 3%; text-align: center; font: 500 clamp(19px, 3.1vw, 31px)/1.15 "Times New Roman", Georgia, serif; letter-spacing: .12em; }
   .artboard.story .art-month { margin: 0 0 5%; font-size: clamp(21px, 4.8vw, 30px); }
 
-  /* 有封面圖時：讓頂部區域高度與 1/6 封面圖一致，使 Logo 與月份標題穩穩垂直置中壓在圖片內 */
+  /* 有封面圖時：調整頂部留白讓 Logo + 月份精準落在 1/6 矩形區內，並做反白效果 */
   .artboard.has-cover {
-    padding-top: 0 !important;
+    padding-top: 1.8%;
   }
-  .artboard.has-cover .art-top {
-    height: 9.2%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 2px;
+  .artboard.story.has-cover {
+    padding-top: 3.2%;
   }
   .artboard.has-cover .art-logo {
-    max-height: 82%;
-    width: auto;
+    max-height: 46px;
     filter: brightness(0) invert(1);
-    opacity: .96 !important;
+    opacity: .94 !important;
+  }
+  .artboard.story.has-cover .art-logo {
+    max-height: 54px;
   }
   .artboard.has-cover .art-month {
-    height: 7.4667%;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding-top: 2px;
-    margin: 0 0 2.6% 0 !important;
     color: #ffffff !important;
-    text-shadow: 0 1px 10px rgba(15, 25, 36, .42);
-    line-height: 1.05;
-  }
-  .artboard.story.has-cover .art-top {
-    height: 9.4%;
-    padding-bottom: 4px;
+    text-shadow: 0 1px 8px rgba(15, 25, 36, .36);
+    margin-top: 2px;
+    margin-bottom: 3.4%;
   }
   .artboard.story.has-cover .art-month {
-    height: 7.2667%;
-    padding-top: 3px;
-    margin: 0 0 4.2% 0 !important;
+    margin-bottom: 5.4%;
   }
 
   .calendar-wrap { flex: 1 1 auto; min-height: 0; width: 80%; margin-inline: auto; display: flex; }
@@ -213,6 +197,8 @@ html_content = """<!DOCTYPE html>
     .day-number { font-size: 12px; }
     .slots { gap: 2px; padding: 3px 1px; }
     .slot { font-size: 7px; padding: 2px 0; width: 100%; }
+    .artboard.has-cover .art-logo { max-height: 34px; }
+    .artboard.story.has-cover .art-logo { max-height: 40px; }
   }
 
   .art-brand-bottom {
@@ -430,7 +416,7 @@ body { width: 100%; overflow-x: hidden; }
     padding: 5% 4% 4%;
   }
   .artboard.has-cover {
-    padding-top: 0 !important;
+    padding-top: 1.6%;
   }
   .artboard.story {
     width: min(100%, 390px) !important;
@@ -442,7 +428,7 @@ body { width: 100%; overflow-x: hidden; }
     padding: 6% 5% 5%;
   }
   .artboard.story.has-cover {
-    padding-top: 0 !important;
+    padding-top: 3%;
   }
   .calendar-wrap { flex: 1 1 auto; min-height: 0; width: 80%; margin-inline: auto; }
   .calendar { width: 100%; }
@@ -549,9 +535,9 @@ body { width: 100%; overflow-x: hidden; }
 
     <section class="panel">
       <h2>封面圖、Logo、背景與匯出</h2>
-      <label class="field"><span>上傳當月封面圖（1/6 滿版，Logo 與月份反白壓在圖上）</span><input id="coverUpload" class="file-input" type="file" accept="image/*"></label>
+      <label class="field"><span>上傳當月封面圖（約 1/6 高度，自動反白 Logo 與月份）</span><input id="coverUpload" class="file-input" type="file" accept="image/*"></label>
       <div class="actions"><button id="removeCoverBtn" type="button">移除當月封面圖</button></div>
-      <p class="hint">封面圖為頂部 1/6 左右滿版矩形，Logo 與月份會一起反白壓在圖片上方，並依「目前選擇的年份與月份」獨立儲存；切換其他月份時會保留原圖。</p>
+      <p class="hint">封面圖會壓在頂部 Logo 與月份標題下方，並依「目前選擇的年份與月份」獨立儲存；切換其他月份時會保留原圖、不會被清除。</p>
 
       <label class="field"><span>上傳 Logo（自動嘗試去除白色背景，顯示 50% 透明度）</span><input id="logoUpload" class="file-input" type="file" accept="image/*"></label>
       <div class="actions"><button id="resetLogoBtn" type="button">恢復範例 Logo</button><button id="hideLogoBtn" type="button">隱藏 Logo</button></div>
@@ -915,7 +901,7 @@ body { width: 100%; overflow-x: hidden; }
     var reader = new FileReader();
     reader.onload = function (event) {
       applyCoverImage(String(event.target.result || ""));
-      status.textContent = "已套用 " + currentYear + " 年 " + currentMonth + " 月 1/6 滿版封面圖，Logo 與月份已反白壓在圖上。";
+      status.textContent = "已套用 " + currentYear + " 年 " + currentMonth + " 月封面圖，Logo 與月份已自動反白。";
       scheduleSave();
     };
     reader.onerror = function () { status.textContent = "封面圖片讀取失敗，請重新選擇。"; };
@@ -1220,7 +1206,7 @@ body { width: 100%; overflow-x: hidden; }
               if (clonedLogo) {
                 clonedLogo.src = whiteLogoUrl;
                 clonedLogo.style.filter = "none";
-                clonedLogo.style.opacity = "0.96";
+                clonedLogo.style.opacity = "0.94";
               }
             }
           }
@@ -1289,7 +1275,7 @@ body { width: 100%; overflow-x: hidden; }
           if (clonedLogo) {
             clonedLogo.src = whiteLogoUrl;
             clonedLogo.style.filter = "none";
-            clonedLogo.style.opacity = "0.96";
+            clonedLogo.style.opacity = "0.94";
           }
         }
         var rows = Array.from(clone.querySelectorAll("#calendarBody tr"));
@@ -1418,8 +1404,3 @@ body { width: 100%; overflow-x: hidden; }
 </script>
 </body>
 </html>
-"""
-
-with open("index13_updated.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-print("Saved index13_updated.html successfully.")
