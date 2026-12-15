@@ -6,65 +6,245 @@
 <title>i.tattoo.yu｜預約月曆工作台</title>
 <style>
   :root {
-    --page-bg: #f4f7f9;
-    --ink: #253744;
-    --muted: #738794;
-    --blue: #8fb8cc;
-    --blue-deep: #557e95;
-    --line: rgba(91, 125, 145, .35);
-    --paper: rgba(255,255,255,.88);
+    --page-bg: #f5f9fd;
+    --ink: #30465e;
+    --muted: #7e99ad;
+    --blue: #c4e2f3;
+    --blue-deep: #2f77e0;
+    --line: rgba(138, 198, 233, .48);
+    --paper: rgba(255,255,255,.90);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
+    width: 100%;
+    overflow-x: hidden;
     background: var(--page-bg);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
   }
   button, input, select { font: inherit; }
   button {
-    border: 1px solid #b8cbd5; border-radius: 10px; padding: 10px 14px;
-    color: #29485a; background: #fff; cursor: pointer; transition: background .15s ease;
+    border: 1px solid #c9e3f3; border-radius: 10px; padding: 10px 14px;
+    color: #386b9c; background: #fff; cursor: pointer; transition: background .15s ease;
   }
-  button:hover { background: #eaf3f7; }
-  button.primary { background: #5f8ca5; border-color: #5f8ca5; color: white; }
-  button.primary:hover { background: #4e788f; }
+  button:hover { background: #edf7fd; }
+  button.primary { background: #2f77e0; border-color: #2f77e0; color: white; }
+  button.primary:hover { background: #2868c8; }
   .app-header { padding: 26px 24px 10px; max-width: 1440px; margin: 0 auto; }
   .brand { font: italic 28px/1.1 "Times New Roman", Georgia, serif; letter-spacing: .04em; }
   .subtitle { margin-top: 7px; color: var(--muted); font-size: 13px; letter-spacing: .08em; }
-  .workspace { display: flex; gap: 24px; align-items: flex-start; max-width: 1440px; padding: 18px 24px 36px; margin: 0 auto; }
-  .controls { width: 330px; flex: 0 0 330px; }
-  .panel { background: rgba(255,255,255,.82); border: 1px solid #e0e9ee; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 8px 26px rgba(55,91,111,.045); }
+  .workspace { display: flex; gap: 24px; align-items: flex-start; max-width: 1440px; padding: 18px 24px 36px; margin: 0 auto; min-width: 0; }
+  .controls { width: 330px; flex: 0 0 330px; min-width: 0; }
+  .panel { background: rgba(255,255,255,.82); border: 1px solid #e0edf6; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 8px 26px rgba(47,119,224,.045); }
   .panel h2 { font-size: 14px; margin: 0 0 14px; letter-spacing: .06em; }
   .field { display: block; margin: 12px 0; }
-  .field > span { display: block; font-size: 12px; color: #647b89; margin-bottom: 6px; }
-  .field input, .field select { width: 100%; min-width: 0; padding: 10px 11px; border: 1px solid #d4e1e8; border-radius: 9px; background: #fff; color: var(--ink); }
-  .hint { font-size: 12px; line-height: 1.6; color: #758995; }
+  .field > span { display: block; font-size: 12px; color: #7e99ad; margin-bottom: 6px; }
+  .field input, .field select { width: 100%; min-width: 0; padding: 10px 11px; border: 1px solid #d7e8f3; border-radius: 9px; background: #fff; color: var(--ink); }
+  .hint { font-size: 12px; line-height: 1.6; color: #7e99ad; }
   .actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .actions button { flex: 1; }
   .time-group { border-top: 1px solid #e5edf1; padding-top: 12px; margin-top: 12px; }
   .time-group:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
-  .group-title { font-size: 12px; font-weight: 700; color: #587d92; letter-spacing: .08em; }
+  .group-title { font-size: 12px; font-weight: 700; color: #4e8fc2; letter-spacing: .08em; }
   .preview-area { flex: 1; min-width: 0; }
   .preview-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 0 0 14px; }
   .preview-toolbar h2 { font-size: 14px; margin: 0; }
-  .segmented { display: flex; gap: 5px; padding: 4px; border: 1px solid #dce7ed; border-radius: 12px; background: #fff; }
-  .segmented button { border: 0; padding: 8px 12px; }
-  .segmented button.active { background: #dcecf3; color: #315d74; }
-  .stage { background: #e8eef2; border-radius: 16px; padding: 22px; display: flex; justify-content: center; align-items: flex-start; overflow: auto; }
-  .artboard {
-    position: relative; isolation: isolate; overflow: hidden; flex: 0 0 auto;
-    width: min(100%, 720px); aspect-ratio: 1 / 1; background: #f4f7f9;
-    color: #2c414e; box-shadow: 0 12px 38px rgba(43,70,84,.14);
-    padding: 5.2% 6.5% 5%; display: flex; flex-direction: column;
+  .stage {
+    background: #eaf3fa; border-radius: 16px; padding: 22px; display: flex; justify-content: center; align-items: flex-start;
+    width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; min-width: 0;
   }
-  .artboard.story { width: min(100%, 430px); aspect-ratio: 9 / 16; padding: 6.5% 7% 6%; }
-  .artboard::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: var(--custom-bg, none); background-size: cover; background-position: center; opacity: .39; }
-  .artboard::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(250,253,255,.78); }
-  .artboard.has-bg::after { background: rgba(250,253,255,.76); }
+
+  /* 9:16 限時動態唯一輸出版型，搭配可切換的整套文字底色主題變數 */
+  .artboard.story {
+    --art-bg: #f7fbfe;
+    --art-overlay: rgba(252, 254, 255, .74);
+    --art-ink: #354e68;
+    --art-title: #355e86;
+    --art-muted: #6e94b0;
+    --art-th: #6f9cbb;
+    --art-day: #4e7597;
+    --art-open-day: #2f77b8;
+    --art-weekend: #7b263a;
+    --art-line: rgba(103, 163, 204, .38);
+    --art-table-bg: rgba(255, 255, 255, .24);
+    --art-empty-bg: rgba(234, 246, 253, .20);
+    --art-slot-bg: rgba(224, 242, 252, .88);
+    --art-slot-border: rgba(138, 198, 233, .68);
+    --art-slot-text: #4a7799;
+    --art-done-bg: rgba(226, 231, 235, .34);
+    --art-done-border: rgba(145, 158, 168, .22);
+    --art-done-text: rgba(180, 190, 198, .68);
+    --art-th-fill: rgba(218, 238, 249, .72);
+    --art-holiday-text: #b84a4a;
+    --art-holiday-pill-bg: rgba(247, 223, 156, .68);
+    --art-holiday-pill-text: #6c5328;
+
+    position: relative; isolation: isolate; overflow: hidden; flex: 0 0 auto;
+    width: min(100%, 430px); max-width: 100%; aspect-ratio: 9 / 16;
+    background: var(--art-bg); color: var(--art-ink);
+    box-shadow: 0 12px 38px rgba(47,91,135,.11);
+    padding: 7.5% 7% 6%; display: flex; flex-direction: column;
+  }
+  .artboard::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: var(--art-overlay);
+  }
   .artboard > * { position: relative; z-index: 2; }
 
-  /* 1/6 滿版封面區塊：貼齊畫布最上緣、左右滿版（0 至 100% 寬度），高度精準佔畫布 1/6 (16.6667%) */
+  /* 整套配色主題（底色 + 文字 + 格線 + 時段膠囊 + 節日全套協調） */
+  .artboard.theme-ice-blue {
+    --art-bg: #f7fbfe;
+    --art-overlay: rgba(252, 254, 255, .74);
+    --art-ink: #354e68;
+    --art-title: #355e86;
+    --art-muted: #6e94b0;
+    --art-th: #6f9cbb;
+    --art-day: #4e7597;
+    --art-open-day: #2f77b8;
+    --art-weekend: #7b263a;
+    --art-line: rgba(103, 163, 204, .38);
+    --art-table-bg: rgba(255, 255, 255, .24);
+    --art-empty-bg: rgba(234, 246, 253, .20);
+    --art-slot-bg: rgba(224, 242, 252, .88);
+    --art-slot-border: rgba(138, 198, 233, .68);
+    --art-slot-text: #4a7799;
+    --art-done-bg: rgba(226, 231, 235, .34);
+    --art-done-border: rgba(145, 158, 168, .22);
+    --art-done-text: rgba(180, 190, 198, .68);
+    --art-th-fill: rgba(218, 238, 249, .72);
+    --art-holiday-text: #b84a4a;
+    --art-holiday-pill-bg: rgba(247, 223, 156, .68);
+    --art-holiday-pill-text: #6c5328;
+  }
+
+  .artboard.theme-oatmeal {
+    --art-bg: #f6f1ea;
+    --art-overlay: rgba(250, 246, 240, .72);
+    --art-ink: #4a3f35;
+    --art-title: #5c4b3c;
+    --art-muted: #8c7b6b;
+    --art-th: #8c7a69;
+    --art-day: #665647;
+    --art-open-day: #7a583b;
+    --art-weekend: #964b3b;
+    --art-line: rgba(164, 142, 121, .36);
+    --art-table-bg: rgba(255, 252, 247, .30);
+    --art-empty-bg: rgba(238, 230, 219, .26);
+    --art-slot-bg: rgba(237, 227, 214, .92);
+    --art-slot-border: rgba(182, 159, 136, .62);
+    --art-slot-text: #5e4b3a;
+    --art-done-bg: rgba(226, 220, 213, .38);
+    --art-done-border: rgba(165, 155, 145, .24);
+    --art-done-text: rgba(178, 168, 158, .72);
+    --art-th-fill: rgba(233, 223, 210, .74);
+    --art-holiday-text: #b44338;
+    --art-holiday-pill-bg: rgba(245, 219, 146, .78);
+    --art-holiday-pill-text: #6d5022;
+  }
+
+  .artboard.theme-sage {
+    --art-bg: #f1f5f1;
+    --art-overlay: rgba(246, 250, 246, .74);
+    --art-ink: #34463b;
+    --art-title: #3c5445;
+    --art-muted: #6f8678;
+    --art-th: #6b8475;
+    --art-day: #4a6354;
+    --art-open-day: #35664b;
+    --art-weekend: #8f4742;
+    --art-line: rgba(114, 146, 126, .36);
+    --art-table-bg: rgba(255, 255, 255, .26);
+    --art-empty-bg: rgba(227, 236, 228, .24);
+    --art-slot-bg: rgba(221, 235, 224, .90);
+    --art-slot-border: rgba(141, 177, 152, .64);
+    --art-slot-text: #3b5c47;
+    --art-done-bg: rgba(221, 227, 222, .36);
+    --art-done-border: rgba(148, 161, 152, .22);
+    --art-done-text: rgba(172, 184, 176, .70);
+    --art-th-fill: rgba(217, 232, 220, .74);
+    --art-holiday-text: #a9443e;
+    --art-holiday-pill-bg: rgba(242, 223, 158, .74);
+    --art-holiday-pill-text: #635325;
+  }
+
+  .artboard.theme-rose-taupe {
+    --art-bg: #f8f2f3;
+    --art-overlay: rgba(252, 247, 248, .74);
+    --art-ink: #4f3a40;
+    --art-title: #6b4650;
+    --art-muted: #967780;
+    --art-th: #91717a;
+    --art-day: #6e4f58;
+    --art-open-day: #8f485b;
+    --art-weekend: #9e3848;
+    --art-line: rgba(176, 134, 146, .36);
+    --art-table-bg: rgba(255, 255, 255, .28);
+    --art-empty-bg: rgba(242, 229, 232, .24);
+    --art-slot-bg: rgba(244, 226, 231, .90);
+    --art-slot-border: rgba(201, 154, 167, .64);
+    --art-slot-text: #734451;
+    --art-done-bg: rgba(229, 221, 223, .36);
+    --art-done-border: rgba(168, 153, 157, .22);
+    --art-done-text: rgba(186, 173, 177, .70);
+    --art-th-fill: rgba(241, 223, 228, .74);
+    --art-holiday-text: #b83b4b;
+    --art-holiday-pill-bg: rgba(246, 221, 162, .74);
+    --art-holiday-pill-text: #6e4e2a;
+  }
+
+  .artboard.theme-ink-minimal {
+    --art-bg: #f6f6f5;
+    --art-overlay: rgba(250, 250, 249, .76);
+    --art-ink: #26292c;
+    --art-title: #1f2326;
+    --art-muted: #70757a;
+    --art-th: #63686e;
+    --art-day: #383d42;
+    --art-open-day: #1b1e21;
+    --art-weekend: #8a343b;
+    --art-line: rgba(110, 116, 122, .34);
+    --art-table-bg: rgba(255, 255, 255, .32);
+    --art-empty-bg: rgba(235, 236, 237, .26);
+    --art-slot-bg: rgba(233, 235, 237, .92);
+    --art-slot-border: rgba(148, 154, 160, .58);
+    --art-slot-text: #2c3035;
+    --art-done-bg: rgba(226, 228, 230, .38);
+    --art-done-border: rgba(155, 160, 165, .22);
+    --art-done-text: rgba(178, 182, 186, .72);
+    --art-th-fill: rgba(228, 230, 232, .74);
+    --art-holiday-text: #b63d3d;
+    --art-holiday-pill-bg: rgba(243, 221, 156, .76);
+    --art-holiday-pill-text: #635022;
+  }
+
+  .artboard.theme-obsidian {
+    --art-bg: #1e2329;
+    --art-overlay: rgba(28, 33, 40, .76);
+    --art-ink: #e8edf2;
+    --art-title: #f3f6fa;
+    --art-muted: #98a4b2;
+    --art-th: #a6b2c0;
+    --art-day: #d6dee7;
+    --art-open-day: #ffffff;
+    --art-weekend: #e28d98;
+    --art-line: rgba(174, 189, 206, .28);
+    --art-table-bg: rgba(255, 255, 255, .04);
+    --art-empty-bg: rgba(255, 255, 255, .02);
+    --art-slot-bg: rgba(236, 242, 248, .16);
+    --art-slot-border: rgba(210, 224, 238, .42);
+    --art-slot-text: #f0f5fa;
+    --art-done-bg: rgba(255, 255, 255, .05);
+    --art-done-border: rgba(160, 170, 180, .16);
+    --art-done-text: rgba(145, 155, 166, .48);
+    --art-th-fill: rgba(255, 255, 255, .08);
+    --art-holiday-text: #f09494;
+    --art-holiday-pill-bg: rgba(245, 214, 128, .24);
+    --art-holiday-pill-text: #f7e4a8;
+  }
+
+  /* 1/6 滿版封面區塊：貼齊畫布最上緣、左右滿版，高度精準佔畫布 1/6 (16.6667%) */
   .art-cover-banner {
     position: absolute !important;
     top: 0 !important;
@@ -79,190 +259,170 @@
     overflow: hidden;
     display: none;
   }
-  .artboard.has-cover .art-cover-banner {
-    display: block;
-  }
-  .art-cover-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-  }
+  .artboard.has-cover .art-cover-banner { display: block; }
+  .art-cover-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .art-cover-scrim {
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(16, 26, 36, .34) 0%, rgba(16, 26, 36, .48) 100%);
   }
 
-  /* 確保頂部 Logo 與月份標題完全壓在 1/6 滿版封面圖片上方（z-index: 3） */
+  /* Logo 往下移動，更接近月份文字 */
   .art-top,
-  .art-month {
-    position: relative;
-    z-index: 3;
+  .art-month { position: relative; z-index: 3; }
+  .art-top {
+    text-align: center;
+    flex: 0 0 auto;
+    line-height: 0;
+    margin-top: 2.2%;
+    margin-bottom: -1.4%;
   }
-  .art-top { text-align: center; flex: 0 0 auto; line-height: 0; margin-bottom: 0; }
   .art-brand { font: italic clamp(19px, 3vw, 30px)/1.1 "Times New Roman", Georgia, serif; letter-spacing: .06em; }
-  .art-subtitle { font-size: clamp(8px, 1.15vw, 12px); letter-spacing: .28em; color: #6b8797; margin-top: 8px; }
-  .art-month { margin: 0 0 3%; text-align: center; font: 500 clamp(19px, 3.1vw, 31px)/1.15 "Times New Roman", Georgia, serif; letter-spacing: .12em; }
-  .artboard.story .art-month { margin: 0 0 5%; font-size: clamp(21px, 4.8vw, 30px); }
-
-  /* 有封面圖時：讓頂部區域高度與 1/6 封面圖一致，使 Logo 與月份標題穩穩垂直置中壓在圖片內 */
-  .artboard.has-cover {
-    padding-top: 0 !important;
+  .art-month {
+    margin: 0 0 4.6%;
+    text-align: center;
+    font: 500 clamp(21px, 4.8vw, 30px)/1.12 "Times New Roman", Georgia, serif;
+    letter-spacing: .12em;
+    color: var(--art-title);
   }
-  .artboard.has-cover .art-top {
-    height: 9.2%;
+
+  /* 有封面圖時：Logo 往下靠近月份文字，兩者一起穩穩壓在 1/6 封面圖內 */
+  .artboard.has-cover { padding-top: 0 !important; }
+  .artboard.story.has-cover .art-top {
+    height: 10.6%;
+    margin-top: 0;
+    margin-bottom: 0;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding-bottom: 2px;
+    padding-bottom: 0;
   }
   .artboard.has-cover .art-logo {
-    max-height: 82%;
+    max-height: 76%;
     width: auto;
     filter: brightness(0) invert(1);
     opacity: .96 !important;
   }
-  .artboard.has-cover .art-month {
-    height: 7.4667%;
+  .artboard.story.has-cover .art-month {
+    height: 6.0667%;
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding-top: 2px;
-    margin: 0 0 2.6% 0 !important;
+    padding-top: 1px;
+    margin: 0 0 4.2% 0 !important;
     color: #ffffff !important;
     text-shadow: 0 1px 10px rgba(15, 25, 36, .42);
-    line-height: 1.05;
-  }
-  .artboard.story.has-cover .art-top {
-    height: 9.4%;
-    padding-bottom: 4px;
-  }
-  .artboard.story.has-cover .art-month {
-    height: 7.2667%;
-    padding-top: 3px;
-    margin: 0 0 4.2% 0 !important;
+    line-height: 1.02;
   }
 
-  .calendar-wrap { flex: 1 1 auto; min-height: 0; width: 80%; margin-inline: auto; display: flex; }
-  table.calendar { width: 100%; height: 100%; table-layout: fixed; border-collapse: collapse; border-spacing: 0; border: 1px solid var(--line); background: rgba(255,255,255,.20); }
-  .calendar th, .calendar td { border: 1px solid var(--line); text-align: center; vertical-align: top; padding: 0; }
-  .calendar th { height: 7%; vertical-align: middle; font-size: clamp(8px, 1.15vw, 12px); letter-spacing: .08em; font-weight: 600; color: #688495; }
+  /* 深色主題（曜石黑）自動反白 Logo，讓深底白字一致協調 */
+  .artboard.theme-obsidian .art-logo {
+    filter: brightness(0) invert(1);
+    opacity: .85;
+  }
+
+  .calendar-wrap { flex: 1 1 auto; min-height: 0; width: 82%; margin-inline: auto; display: flex; }
+  table.calendar {
+    width: 100%; height: 100%; table-layout: fixed; border-collapse: collapse; border-spacing: 0;
+    border: 1px solid var(--art-line); background: var(--art-table-bg);
+  }
+  .calendar th, .calendar td {
+    width: 14.285714%; box-sizing: border-box;
+    border: 1px solid var(--art-line); text-align: center; vertical-align: top; padding: 0;
+  }
+  .calendar th {
+    height: 7%; vertical-align: middle; font-size: clamp(12px, 1.725vw, 18px);
+    letter-spacing: .04em; font-weight: 600; color: var(--art-th); text-align: center;
+  }
   .calendar td { position: relative; height: 15.5%; }
-  .day-number { display: block; text-align: left; padding: 8% 0 0 9%; font: 16px/1 "Times New Roman", Georgia, serif; color: #3b5969; }
-  .day-cell.open-day .day-number { color: #315e75; }
-  .slots { display: flex; flex-direction: column; gap: 3px; padding: 5px 4px 3px; }
+  .day-number { display: block; text-align: left; padding: 8% 0 0 9%; font: 16px/1 "Times New Roman", Georgia, serif; color: var(--art-day); }
+  .day-cell.open-day .day-number { color: var(--art-open-day); }
+
+  /* 台灣節日標示 */
+  .day-holiday {
+    display: none;
+    font-size: clamp(7.5px, 1.8vw, 10.5px);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: var(--art-holiday-text);
+    text-align: center;
+    padding: 2px 2px 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .artboard.show-holidays .day-holiday {
+    display: block;
+  }
+
+  .slots { display: flex; flex-direction: column; gap: 3px; padding: 4px 4px 3px; }
   .slot {
-    display: block; position: relative; border: 1px solid rgba(106,151,175,.55);
-    border-radius: 999px; background: rgba(219,238,246,.91); color: #365d71;
-    padding: 3px 1px; margin: 0 auto; width: 100%; box-sizing: border-box; min-width: 0; font-size: clamp(7px, 1.08vw, 11px);
-    line-height: 1.15; white-space: nowrap; overflow: visible; text-overflow: clip;
+    display: block; position: relative; border: 1px solid var(--art-slot-border);
+    border-radius: 999px; background: var(--art-slot-bg); color: var(--art-slot-text);
+    padding: 3.5px 1px; margin: 0 auto; width: 100%; box-sizing: border-box; min-width: 0;
+    font-size: clamp(9.5px, 2.35vw, 14px); line-height: 1.18;
+    white-space: nowrap; overflow: visible; text-overflow: clip;
     cursor: pointer; user-select: none;
   }
   .slot input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .slot:focus-within { outline: 2px solid #5e8da6; outline-offset: 1px; }
-  .slot.done { background: rgba(222,226,229,.8); border-color: rgba(156,166,171,.45); color: #9ba5aa; }
-  .slot.done .slot-text { text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: #87949a; }
-  /* Weekday headers: larger Chinese labels, consistent column alignment across templates. */
-  .calendar th, .calendar td { width: 14.285714%; box-sizing: border-box; }
-  .calendar th { font-size: clamp(12px, 1.725vw, 18px); letter-spacing: .04em; text-align: center; }
-  /* Sunday and Saturday use a muted burgundy accent, including their date numbers. */
+  .slot:focus-within { outline: 2px solid var(--art-open-day); outline-offset: 1px; }
+
+  .artboard .slot.done {
+    background: var(--art-done-bg) !important;
+    border-color: var(--art-done-border) !important;
+    color: var(--art-done-text) !important;
+    opacity: 1;
+    box-shadow: none;
+  }
+  .artboard .slot.done .slot-text {
+    color: var(--art-done-text) !important;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: var(--art-done-text);
+    opacity: 1;
+  }
+
   .calendar thead th:first-child,
   .calendar thead th:last-child,
   .calendar tbody td:first-child .day-number,
-  .calendar tbody td:last-child .day-number { color: #7b263a !important; }
-  .calendar td.empty { background: rgba(234,241,245,.14); }
-  .art-footer { text-align: center; padding-top: 3.5%; font-size: clamp(8px, 1.12vw, 12px); letter-spacing: .03em; color: #5e7888; flex: 0 0 auto; }
-  .artboard.story .art-footer { padding-top: 5%; font-size: clamp(9px, 2.4vw, 12px); line-height: 1.6; }
-  .art-warning { padding-top: 1.2%; font-size: clamp(7px, .95vw, 10px); color: #78909d; }
-  .artboard.story .art-warning { padding-top: 1%; font-size: clamp(8px, 2vw, 10px); }
-  /* Square post: remove the two explanatory lines and place the studio name at bottom-right. */
-  .artboard:not(.story) .art-footer,
-  .artboard:not(.story) .art-warning { display: none; }
-  .artboard:not(.story) .art-brand-bottom {
-    position: absolute;
-    right: 6.5%;
-    bottom: 2.2%;
-    margin: 0;
-    text-align: right;
-    font-size: clamp(12px, 1.65vw, 17px);
-  }
-  /* Story format: make appointment times easier to read. */
-  .artboard.story .slot {
-    font-size: clamp(10px, 2.5vw, 15px);
-    line-height: 1.2;
-    padding: 4px 1px;
-  }
-  .status { min-height: 18px; font-size: 12px; color: #547e94; margin-top: 10px; }
-  .small-btn { padding: 7px 10px; font-size: 12px; }
-  .file-input { font-size: 12px; }
-  .file-input::file-selector-button { border: 1px solid #d4e1e8; border-radius: 7px; padding: 7px; background: white; margin-right: 8px; }
-  @media (max-width: 900px) {
-    .workspace { flex-direction: column; }
-    .controls { width: 100%; flex: auto; }
-    .preview-area { width: 100%; }
-    .artboard { width: min(100%, 680px); }
-    .artboard.story { width: min(100%, 390px); }
-  }
-  @media (max-width: 520px) {
-    .app-header { padding: 20px 14px 8px; }
-    .workspace { padding: 12px 14px 24px; gap: 14px; }
-    .stage { padding: 10px; }
-    .panel { padding: 15px; }
-    .day-number { font-size: 12px; }
-    .slots { gap: 2px; padding: 3px 1px; }
-    .slot { font-size: 7px; padding: 2px 0; width: 100%; }
-  }
+  .calendar tbody td:last-child .day-number { color: var(--art-weekend) !important; }
+  .calendar td.empty { background: var(--art-empty-bg); }
 
+  .art-footer {
+    text-align: center; padding-top: 5%; font-size: clamp(9px, 2.4vw, 12px);
+    line-height: 1.6; letter-spacing: .03em; color: var(--art-muted); flex: 0 0 auto;
+  }
+  .art-warning { padding-top: 1%; font-size: clamp(8px, 2vw, 10px); color: var(--art-muted); opacity: .92; }
   .art-brand-bottom {
-    flex: 0 0 auto;
-    margin-top: 1.5%;
-    text-align: center;
-    font-size: clamp(12px, 1.65vw, 17px);
-    letter-spacing: .05em;
-    color: #6f8794;
-    opacity: .9;
+    flex: 0 0 auto; margin-top: 2%; text-align: center;
+    font-size: clamp(12px, 2.8vw, 16px); letter-spacing: .05em;
+    color: var(--art-muted); opacity: .92;
   }
-  .artboard.story .art-brand-bottom {
-    margin-top: 2%;
-    font-size: clamp(12px, 2.8vw, 16px);
-  }
-
 
   .art-logo {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 76px;
-    max-height: 58px;
-    object-fit: contain;
-    margin: 0 auto;
-    opacity: .5;
-  }
-  .artboard.story .art-logo { max-width: 84px; max-height: 66px; }
-  @media (max-width: 520px) {
-    .art-logo { max-width: 58px; max-height: 44px; }
-    .artboard.story .art-logo { max-width: 66px; max-height: 52px; }
+    display: block; width: auto; height: auto;
+    max-width: 84px; max-height: 66px;
+    object-fit: contain; margin: 0 auto; opacity: .5;
   }
 
-  /* Selectable calendar visual templates */
-  .artboard.template-square-grid .calendar,
-  .artboard.template-square-grid .calendar th,
-  .artboard.template-square-grid .calendar td {
-    border-color: rgba(58,68,74,.48);
-  }
-  .artboard.template-square-grid .calendar { border-width: 1.5px; background: rgba(255,255,255,.38); }
-  .artboard.template-square-grid .calendar th { color: #353c40; letter-spacing: .12em; }
-  .artboard.template-square-grid .day-number { color: #20282d; font-weight: 600; }
-  .artboard.template-square-grid .slot { border-radius: 3px; background: rgba(235,237,238,.95); border-color: #b8bec2; color: #30383d; }
+  /* =========================================================
+     月曆視覺模板（保留 01、03、04、05 並調整 01/05 無圓角外框，
+     另依附圖新增 06、07、08 三款韓系工作室月曆樣式）
+     ========================================================= */
 
-  /* 03｜圓形日期章：移除日期的外圈圓形 */
-  .artboard.template-circle-date .calendar,
-  .artboard.template-circle-date .calendar th,
-  .artboard.template-circle-date .calendar td { border-color: rgba(115,151,169,.32); }
+  /* 01｜韓系無框純字（移除時間圓角外框） */
+  .artboard.template-korean .calendar { border-color: var(--art-line); }
+  .artboard.template-korean .slot,
+  .artboard.template-korean .slot.done {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 2px 0;
+  }
+
+  /* 03｜置中日期章（相容舊版 circle-date） */
   .artboard.template-circle-date .calendar { border: 0; background: transparent; }
-  .artboard.template-circle-date .calendar th { border: 0; border-bottom: 1px solid rgba(115,151,169,.35); }
+  .artboard.template-circle-date .calendar th { border: 0; border-bottom: 1px solid var(--art-line); }
   .artboard.template-circle-date .calendar td { border: 0; vertical-align: top; }
   .artboard.template-circle-date .day-number {
     width: auto; height: auto; margin: 7% auto 0; padding: 2px 0; display: flex;
@@ -270,43 +430,264 @@
     border: 0 !important; text-align: center; background: transparent !important;
   }
   .artboard.template-circle-date .day-cell.open-day .day-number { background: transparent !important; border: 0 !important; font-weight: 600; }
-  .artboard.template-circle-date .slot { border-radius: 5px; background: rgba(255,255,255,.75); border-style: dashed; }
+  .artboard.template-circle-date .slot { border-radius: 5px; border-style: dashed; }
 
+  /* 04｜無框線條清單 */
   .artboard.template-line-list .calendar,
   .artboard.template-line-list .calendar th,
   .artboard.template-line-list .calendar td { border-color: transparent; }
   .artboard.template-line-list .calendar { border: 0; background: transparent; }
-  .artboard.template-line-list .calendar th { border-bottom: 1px solid #9aadb7; }
-  .artboard.template-line-list .calendar td { border-bottom: 1px solid rgba(105,132,146,.28); }
+  .artboard.template-line-list .calendar th { border-bottom: 1px solid var(--art-line); }
+  .artboard.template-line-list .calendar td { border-bottom: 1px solid var(--art-line); }
   .artboard.template-line-list .calendar td.empty { border-bottom-color: transparent; }
   .artboard.template-line-list .day-number { padding-top: 7%; }
-  .artboard.template-line-list .slot { border: 0; border-radius: 0; border-bottom: 1px solid #8eabb9; background: transparent; padding: 3px 0; }
+  .artboard.template-line-list .slot,
+  .artboard.template-line-list .slot.done { border: 0 !important; border-radius: 0; background: transparent !important; padding: 3px 0; }
 
-  .artboard.template-gray-blue { color: #394b56; }
-  .artboard.template-gray-blue::after { background: rgba(239,243,245,.86); }
-  .artboard.template-gray-blue .calendar,
-  .artboard.template-gray-blue .calendar th,
-  .artboard.template-gray-blue .calendar td { border-color: rgba(91,113,127,.36); }
-  .artboard.template-gray-blue .calendar { background: rgba(223,230,234,.25); }
-  .artboard.template-gray-blue .calendar th,
-  .artboard.template-gray-blue .art-subtitle,
-  .artboard.template-gray-blue .art-footer { color: #657b88; }
-  .artboard.template-gray-blue .slot { background: #dce3e7; border-color: #b8c6ce; color: #4c626f; }
-  .artboard.template-gray-blue .day-cell.open-day .day-number { color: #455f6e; }
+  /* 05｜低飽和無框（移除時間圓角外框） */
+  .artboard.template-gray-blue .calendar { background: var(--art-table-bg); }
+  .artboard.template-gray-blue .slot,
+  .artboard.template-gray-blue .slot.done {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 2px 0;
+  }
 
-  .artboard.template-editorial .calendar,
-  .artboard.template-editorial .calendar th,
-  .artboard.template-editorial .calendar td { border-color: rgba(55,72,82,.55); }
-  .artboard.template-editorial .calendar { border: 2px solid #526a78; }
-  .artboard.template-editorial .calendar th { background: rgba(210,225,233,.72); color: #2e4c5d; border-bottom-width: 2px; }
-  .artboard.template-editorial .day-number { font-size: 17px; font-weight: 600; }
-  .artboard.template-editorial .slot { border-radius: 2px; border-width: 1px; background: #e5eff4; color: #294f64; }
-  .artboard.template-editorial .art-month { letter-spacing: .18em; }
+  /* 06｜圖一：細格線右上日期・置中純文字時段 + 節日色帶 */
+  .artboard.template-grid-topright .calendar {
+    border: 1px solid var(--art-line);
+    background: transparent;
+  }
+  .artboard.template-grid-topright .calendar th {
+    border: 1px solid var(--art-line);
+    background: transparent;
+    font-weight: 600;
+  }
+  .artboard.template-grid-topright .calendar td {
+    border: 1px solid var(--art-line);
+    vertical-align: top;
+  }
+  .artboard.template-grid-topright .day-number {
+    text-align: right;
+    padding: 7% 10% 2% 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    font-weight: 700;
+    font-size: clamp(11px, 2.6vw, 15px);
+  }
+  .artboard.template-grid-topright .day-cell:not(.open-day) .day-number {
+    opacity: .48;
+  }
+  .artboard.template-grid-topright .day-holiday {
+    font-weight: 700;
+    padding: 2px 3px 3px;
+    color: var(--art-title);
+  }
+  .artboard.template-grid-topright .day-holiday.is-national {
+    background: var(--art-holiday-pill-bg);
+    color: var(--art-holiday-pill-text);
+    border-radius: 3px;
+    margin: 1px 4px 3px;
+    padding: 2px 3px;
+  }
+  .artboard.template-grid-topright .slots {
+    gap: 2px;
+    padding: 2px 2px 4px;
+    align-items: center;
+  }
+  .artboard.template-grid-topright .slot,
+  .artboard.template-grid-topright .slot.done {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 1.5px 0;
+    font-size: clamp(9px, 2.2vw, 13px);
+    letter-spacing: .01em;
+  }
 
-  .artboard.template-korean .calendar,
-  .artboard.template-korean .calendar th,
-  .artboard.template-korean .calendar td { border-color: rgba(91,125,145,.35); }
-  .artboard.template-korean .slot { border-radius: 999px; }
+  /* 07｜圖二：頂部單橫線・無格線置中大數字 + 節日紅字 */
+  .artboard.template-header-line .calendar {
+    border: 0;
+    background: transparent;
+  }
+  .artboard.template-header-line .calendar th {
+    border: 0;
+    border-bottom: 1.5px solid var(--art-title);
+    padding-bottom: 4px;
+    font-weight: 600;
+  }
+  .artboard.template-header-line .calendar td {
+    border: 0;
+    vertical-align: top;
+  }
+  .artboard.template-header-line .calendar td.empty {
+    background: transparent;
+  }
+  .artboard.template-header-line .day-number {
+    text-align: center;
+    padding: 10% 0 2%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    font-weight: 600;
+    font-size: clamp(14px, 3.4vw, 20px);
+  }
+  .artboard.template-header-line .day-cell:not(.open-day) .day-number {
+    opacity: .42;
+  }
+  .artboard.template-header-line .day-holiday {
+    color: var(--art-holiday-text);
+    font-weight: 600;
+    padding: 1px 1px 2px;
+  }
+  .artboard.template-header-line .slots {
+    gap: 2px;
+    padding: 2px 1px 4px;
+    align-items: center;
+  }
+  .artboard.template-header-line .slot,
+  .artboard.template-header-line .slot.done {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 1.5px 0;
+    font-size: clamp(9px, 2.2vw, 13px);
+  }
+
+  /* 08｜圖三：全無框極簡留白・置中數字與整齊純字時段 */
+  .artboard.template-pure-minimal .calendar {
+    border: 0;
+    background: transparent;
+  }
+  .artboard.template-pure-minimal .calendar th {
+    border: 0;
+    font-weight: 500;
+    padding-bottom: 4px;
+  }
+  .artboard.template-pure-minimal .calendar td {
+    border: 0;
+    vertical-align: top;
+  }
+  .artboard.template-pure-minimal .calendar td.empty {
+    background: transparent;
+  }
+  .artboard.template-pure-minimal .day-number {
+    text-align: center;
+    padding: 10% 0 3%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+    font-weight: 500;
+    font-size: clamp(13px, 3.1vw, 18px);
+  }
+  .artboard.template-pure-minimal .day-holiday {
+    color: var(--art-holiday-text);
+    font-weight: 500;
+    padding: 1px 1px 2px;
+  }
+  .artboard.template-pure-minimal .slots {
+    gap: 2px;
+    padding: 2px 1px 4px;
+    align-items: center;
+  }
+  .artboard.template-pure-minimal .slot,
+  .artboard.template-pure-minimal .slot.done {
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 1.5px 0;
+    font-size: clamp(9px, 2.2vw, 13px);
+  }
+
+  /* 配色選擇器預覽圓點列 */
+  .theme-swatches {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .theme-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 9px;
+    border: 1px solid #d7e8f3;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 12px;
+    color: #354e68;
+    text-align: left;
+  }
+  .theme-chip.active {
+    border-color: #2f77e0;
+    background: #eef6fd;
+    font-weight: 600;
+  }
+  .swatch-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex: 0 0 16px;
+    border: 1px solid rgba(0,0,0,.15);
+    display: inline-block;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border: 1px solid #d7e8f3;
+    border-radius: 9px;
+    background: #fff;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .toggle-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #2f77e0;
+    margin: 0;
+  }
+
+  .status { min-height: 18px; font-size: 12px; color: #4e8fc2; margin-top: 10px; }
+  .file-input { font-size: 12px; }
+  .file-input::file-selector-button { border: 1px solid #d7e8f3; border-radius: 7px; padding: 7px; background: white; margin-right: 8px; }
+
+  @media (max-width: 900px) {
+    .workspace { flex-direction: column; }
+    .controls { width: 100%; flex: auto; }
+    .preview-area { width: 100%; }
+    .artboard.story { width: min(100%, 390px); }
+  }
+  @media (max-width: 600px) {
+    .workspace { display: flex; flex-direction: column; align-items: stretch; width: 100%; padding: 10px 12px 24px; gap: 16px; }
+    .controls, .preview-area { width: 100%; min-width: 0; flex: 0 0 auto; }
+    .app-header { padding: 18px 12px 8px; }
+    .brand { font-size: 25px; }
+    .preview-toolbar { align-items: flex-start; }
+    .stage { padding: 8px; border-radius: 12px; justify-content: center; }
+    .artboard.story {
+      width: min(100%, 390px) !important;
+      max-width: 100% !important;
+      flex: 0 0 min(100%, 390px);
+      aspect-ratio: 9 / 16;
+      height: auto;
+      align-self: center;
+      padding: 7% 5% 5%;
+    }
+    .artboard.story.has-cover { padding-top: 0 !important; }
+    .calendar-wrap { flex: 1 1 auto; min-height: 0; width: 82%; margin-inline: auto; }
+    .calendar th { font-size: clamp(8px, 2.2vw, 11px); }
+    .day-number { font-size: clamp(10px, 3vw, 13px); }
+    .slots { gap: 2px; padding: 2px 1px; }
+    .slot { font-size: clamp(7px, 1.9vw, 9px); padding: 2px 0; }
+    .art-month { font-size: clamp(18px, 5vw, 24px); }
+    .art-logo { max-width: 66px; max-height: 52px; }
+    .panel { padding: 14px; }
+    button { min-height: 40px; touch-action: manipulation; }
+    .actions button { min-width: 0; }
+    input, select { font-size: 16px !important; }
+  }
 
   @page { size: auto; margin: 0; }
   @media print {
@@ -316,176 +697,12 @@
     .workspace { display: block; width: 100%; max-width: none; margin: 0; padding: 0; }
     .preview-area { width: 100%; margin: 0; }
     .stage { display: block; padding: 0; margin: 0; overflow: visible; background: white; border-radius: 0; }
-    .artboard { width: 100vw !important; max-width: none !important; height: 100vw !important; aspect-ratio: auto; box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
-    .artboard.story { width: 56.25vw !important; height: 100vh !important; margin: 0 auto; }
+    .artboard.story { width: 56.25vw !important; height: 100vh !important; margin: 0 auto; box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
     .calendar th { font-size: 10pt; }
     .day-number { font-size: 14pt; }
     .slot { font-size: 8pt; padding: 4px 2px; }
-    .art-brand { font-size: 26pt; }
     .art-month { font-size: 25pt; }
     .art-footer { font-size: 9pt; }
-  }
-
-
-  /* Soft blue palette inspired by #2F77E0 with #8AC6E9 accents; layout and spacing unchanged */
-  :root {
-    --page-bg: #f5f9fd;
-    --ink: #30465e;
-    --muted: #7e99ad;
-    --blue: #c4e2f3;
-    --blue-deep: #2f77e0;
-    --line: rgba(138, 198, 233, .48);
-    --paper: rgba(255,255,255,.90);
-  }
-  body { background: var(--page-bg); color: var(--ink); }
-  button { border-color: #c9e3f3; color: #386b9c; }
-  button:hover { background: #edf7fd; }
-  button.primary { background: #2f77e0; border-color: #2f77e0; color: white; }
-  button.primary:hover { background: #2868c8; }
-  .panel { border-color: #e0edf6; box-shadow: 0 8px 26px rgba(47,119,224,.045); }
-  .field > span, .hint { color: #7e99ad; }
-  .field input, .field select { border-color: #d7e8f3; }
-  .group-title, .status { color: #4e8fc2; }
-  .segmented { border-color: #d8e9f4; }
-  .segmented button.active { background: #e5f3fc; color: #386b9c; }
-  .stage { background: #eaf3fa; }
-  .artboard { background: #f7fbfe; color: #354e68; box-shadow: 0 12px 38px rgba(47,91,135,.11); }
-  .artboard::after { background: rgba(252,254,255,.80); }
-  .artboard.has-bg::after { background: rgba(252,254,255,.78); }
-  .artboard::before { z-index: 0; }
-  .artboard::after { z-index: 1; }
-  .artboard > * { position: relative; z-index: 2; }
-  .artboard .art-cover-banner { z-index: 2; }
-  .artboard .art-top, .artboard .art-month { z-index: 3; }
-  .art-subtitle { color: #7ca8c4; }
-  .art-month { color: #355e86; }
-  table.calendar, .calendar th, .calendar td { border-color: rgba(103,163,204,.38); }
-  .calendar th { color: #6f9cbb; }
-  .day-number { color: #4e7597; }
-  .day-cell.open-day .day-number { color: #2f77b8; }
-  .slot { border-color: rgba(138,198,233,.68); background: rgba(224,242,252,.86); color: #4a7799; }
-  .slot:focus-within { outline-color: #8ac6e9; }
-  .calendar td.empty { background: rgba(234,246,253,.20); }
-  .art-footer, .art-brand-bottom { color: #6e94b0; }
-  .file-input::file-selector-button { border-color: #d7e8f3; }
-
-  /* Keep each template's visual character while shifting its accents to soft blue */
-  .artboard.template-square-grid .calendar,
-  .artboard.template-square-grid .calendar th,
-  .artboard.template-square-grid .calendar td { border-color: rgba(105,145,175,.42); }
-  .artboard.template-square-grid .calendar th { color: #5c7e98; }
-  .artboard.template-square-grid .day-number { color: #3f5870; }
-  .artboard.template-square-grid .slot { background: rgba(235,245,251,.96); border-color: #c4deef; color: #4c6e88; }
-  .artboard.template-circle-date .calendar,
-  .artboard.template-circle-date .calendar th,
-  .artboard.template-circle-date .calendar td { border-color: rgba(112,177,215,.38); }
-  .artboard.template-circle-date .calendar th { border-bottom-color: rgba(112,177,215,.42); }
-  .artboard.template-circle-date .day-number { border: 0 !important; background: transparent !important; }
-  .artboard.template-circle-date .day-cell.open-day .day-number { background: transparent !important; border: 0 !important; }
-  .artboard.template-line-list .calendar th { border-bottom-color: #a9cfe6; }
-  .artboard.template-line-list .calendar td { border-bottom-color: rgba(117,169,199,.30); }
-  .artboard.template-line-list .slot { border-bottom-color: #a9d3ed; }
-  .artboard.template-gray-blue { color: #465b6b; }
-  .artboard.template-gray-blue::after { background: rgba(246,250,253,.88); }
-  .artboard.template-gray-blue .calendar,
-  .artboard.template-gray-blue .calendar th,
-  .artboard.template-gray-blue .calendar td { border-color: rgba(112,145,166,.35); }
-  .artboard.template-gray-blue .calendar { background: rgba(226,239,247,.30); }
-  .artboard.template-gray-blue .calendar th,
-  .artboard.template-gray-blue .art-subtitle,
-  .artboard.template-gray-blue .art-footer { color: #7294aa; }
-  .artboard.template-gray-blue .slot { background: #e1edf4; border-color: #c2d8e5; color: #536e80; }
-  .artboard.template-gray-blue .day-cell.open-day .day-number { color: #426f8e; }
-  .artboard.template-editorial .calendar,
-  .artboard.template-editorial .calendar th,
-  .artboard.template-editorial .calendar td { border-color: rgba(75,112,139,.48); }
-  .artboard.template-editorial .calendar { border-color: #7ca9c4; }
-  .artboard.template-editorial .calendar th { background: rgba(218,238,249,.72); color: #3e6683; }
-  .artboard.template-editorial .slot { background: #e7f3fa; color: #416e91; }
-  .artboard.template-korean .calendar,
-  .artboard.template-korean .calendar th,
-  .artboard.template-korean .calendar td { border-color: rgba(104,165,201,.38); }
-
-
-/* Mobile Safari compatibility overrides */
-html { -webkit-text-size-adjust: 100%; }
-body { width: 100%; overflow-x: hidden; }
-.workspace, .preview-area, .controls, .stage { min-width: 0; }
-.stage { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.artboard { max-width: 100%; }
-@media (max-width: 600px) {
-  .workspace { display: flex; flex-direction: column; align-items: stretch; width: 100%; padding: 10px 12px 24px; gap: 16px; }
-  .controls, .preview-area { width: 100%; min-width: 0; flex: 0 0 auto; }
-  .app-header { padding: 18px 12px 8px; }
-  .brand { font-size: 25px; }
-  .preview-toolbar { align-items: flex-start; }
-  .stage { padding: 8px; border-radius: 12px; justify-content: flex-start; }
-  .artboard {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0;
-    flex: 0 0 100%;
-    aspect-ratio: 1 / 1;
-    height: auto;
-    padding: 5% 4% 4%;
-  }
-  .artboard.has-cover {
-    padding-top: 0 !important;
-  }
-  .artboard.story {
-    width: min(100%, 390px) !important;
-    max-width: 100% !important;
-    flex: 0 0 min(100%, 390px);
-    aspect-ratio: 9 / 16;
-    height: auto;
-    align-self: center;
-    padding: 6% 5% 5%;
-  }
-  .artboard.story.has-cover {
-    padding-top: 0 !important;
-  }
-  .calendar-wrap { flex: 1 1 auto; min-height: 0; width: 80%; margin-inline: auto; }
-  .calendar { width: 100%; }
-  .calendar th { font-size: clamp(7px, 2.1vw, 10px); }
-  .day-number { font-size: clamp(10px, 3vw, 13px); }
-  .slots { gap: 2px; padding: 2px 1px; }
-  .slot { font-size: clamp(6px, 1.65vw, 8px); padding: 2px 0; }
-  .art-month { font-size: clamp(18px, 5vw, 24px); }
-  .art-brand { font-size: clamp(18px, 5vw, 25px); }
-  .art-subtitle { font-size: clamp(7px, 2vw, 10px); }
-  .art-footer { font-size: clamp(7px, 2vw, 10px); }
-  .panel { padding: 14px; }
-  button { min-height: 40px; touch-action: manipulation; }
-  .actions button { min-width: 0; }
-  input, select { font-size: 16px !important; }
-}
-
-  /* Square post uses 90% calendar width and reserves a clear footer zone;
-     story remains at 80%. This prevents the bottom-right studio name overlapping the calendar. */
-  .artboard:not(.story) .calendar-wrap {
-    width: 90%;
-    margin-bottom: 7%;
-  }
-
-  /* 已劃除／不可預約時段：降低文字與泡泡存在感，和可預約時段清楚區隔 */
-  .artboard .slot.done {
-    background: rgba(226, 231, 235, .34) !important;
-    border-color: rgba(145, 158, 168, .22) !important;
-    color: rgba(180, 190, 198, .68) !important;
-    opacity: 1;
-    box-shadow: none;
-  }
-  .artboard .slot.done .slot-text {
-    color: rgba(180, 190, 198, .68) !important;
-    text-decoration: line-through;
-    text-decoration-thickness: 1.5px;
-    text-decoration-color: rgba(180, 190, 198, .68);
-    opacity: 1;
-  }
-  /* 無框線清單版型：移除時間文字下方的線，減少視覺線條。 */
-  .artboard.template-line-list .slot,
-  .artboard.template-line-list .slot.done {
-    border-bottom: 0 !important;
   }
 </style>
 </head>
@@ -498,7 +715,7 @@ body { width: 100%; overflow-x: hidden; }
 <main class="workspace">
   <aside class="controls">
     <section class="panel">
-      <h2>月份設定</h2>
+      <h2>月份與版型設定</h2>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <label class="field"><span>年份</span><input id="yearSelect" type="number" min="2000" max="2100" step="1" value="2026"></label>
         <label class="field"><span>月份</span><select id="monthSelect">
@@ -507,23 +724,41 @@ body { width: 100%; overflow-x: hidden; }
       </div>
       <label class="field"><span>月份主標題</span><input id="monthTitle" type="text" value="NOVEMBER BOOKING" maxlength="40"></label>
       <label class="field"><span>工作室名稱（底部顯示）</span><input id="studioName" type="text" value="@i.tattoo.yu" maxlength="50"></label>
-      <label class="field"><span>輸出版型</span>
-        <select id="formatSelect">
-          <option value="square">IG 貼文｜1:1 正方形</option>
-          <option value="story">IG 限時動態｜9:16 長方形</option>
-        </select>
-      </label>
       <label class="field"><span>月曆視覺模板</span>
         <select id="templateSelect">
-          <option value="korean">01｜韓系圓角膠囊</option>
-          <option value="square-grid">02｜極簡方框格線</option>
+          <option value="korean">01｜韓系無框純字</option>
           <option value="circle-date" selected>03｜圓形日期章</option>
           <option value="line-list">04｜無框線條清單</option>
-          <option value="gray-blue">05｜低飽和灰藍</option>
-          <option value="editorial">06｜編輯式粗細框</option>
+          <option value="gray-blue">05｜低飽和無框</option>
+          <option value="grid-topright">06｜細格右上日期＋節日色帶</option>
+          <option value="header-line">07｜頂線無格＋置中大字節日</option>
+          <option value="pure-minimal">08｜全無框極簡留白</option>
         </select>
       </label>
-      <div class="hint">可選擇年份與月份，月曆日期及星期會自動更新。每個月份的時段、劃除狀態與封面圖會分開保存；切換月份不會覆蓋其他月份的資料。</div>
+      <label class="toggle-row" for="showHolidaysToggle">
+        <span>自動標示台灣節日（春節、清明、端午、中秋、國慶等）</span>
+        <input id="showHolidaysToggle" type="checkbox" checked>
+      </label>
+      <div class="field">
+        <span>整體文字與底色配色（整套搭配）</span>
+        <select id="colorThemeSelect">
+          <option value="ice-blue" selected>01｜冰霧晴藍（預設清透）</option>
+          <option value="oatmeal">02｜暖杏燕麥（溫潤奶茶）</option>
+          <option value="sage">03｜鼠尾草綠（森系靜謐）</option>
+          <option value="rose-taupe">04｜煙燻玫瑰（柔和灰粉）</option>
+          <option value="ink-minimal">05｜極簡水墨（冷灰白底）</option>
+          <option value="obsidian">06｜曜石深灰（深底白字）</option>
+        </select>
+        <div class="theme-swatches" id="themeSwatches" role="group" aria-label="快速切換配色">
+          <button type="button" class="theme-chip active" data-theme="ice-blue"><span class="swatch-dot" style="background:linear-gradient(135deg,#f7fbfe 50%,#355e86 50%)"></span>冰霧晴藍</button>
+          <button type="button" class="theme-chip" data-theme="oatmeal"><span class="swatch-dot" style="background:linear-gradient(135deg,#f6f1ea 50%,#5c4b3c 50%)"></span>暖杏燕麥</button>
+          <button type="button" class="theme-chip" data-theme="sage"><span class="swatch-dot" style="background:linear-gradient(135deg,#f1f5f1 50%,#3c5445 50%)"></span>鼠尾草綠</button>
+          <button type="button" class="theme-chip" data-theme="rose-taupe"><span class="swatch-dot" style="background:linear-gradient(135deg,#f8f2f3 50%,#6b4650 50%)"></span>煙燻玫瑰</button>
+          <button type="button" class="theme-chip" data-theme="ink-minimal"><span class="swatch-dot" style="background:linear-gradient(135deg,#f6f6f5 50%,#1f2326 50%)"></span>極簡水墨</button>
+          <button type="button" class="theme-chip" data-theme="obsidian"><span class="swatch-dot" style="background:linear-gradient(135deg,#1e2329 50%,#f3f6fa 50%)"></span>曜石深灰</button>
+        </div>
+      </div>
+      <div class="hint">可選擇年份與月份，月曆日期、星期與台灣節日會自動更新。每個月份的時段、劃除狀態與封面圖會分開保存。</div>
     </section>
 
     <section class="panel">
@@ -544,29 +779,26 @@ body { width: 100%; overflow-x: hidden; }
         <label class="field"><span>開放日期（逗號分隔）</span><input id="datesC" type="text" value="" placeholder="例如：5, 12, 19, 26"></label>
       </div>
       <div class="actions"><button class="primary" id="deployBtn" type="button">部署到月曆</button><button id="clearBtn" type="button">清除時段</button></div>
-      <p class="hint">日期請輸入當月有效日期（例如 2 月不會有 30 日）。相同日期可同時有 A、B 兩個時段。部署時會重建時段標籤並清除舊的劃除狀態。</p>
+      <p class="hint">日期請輸入當月有效日期（例如 2 月不會有 30 日）。相同日期可同時有 A、B、C 多個時段。部署時會重建時段標籤並清除舊的劃除狀態。</p>
     </section>
 
     <section class="panel">
-      <h2>封面圖、Logo、背景與匯出</h2>
+      <h2>封面圖、Logo 與匯出</h2>
       <label class="field"><span>上傳當月封面圖（1/6 滿版，Logo 與月份反白壓在圖上）</span><input id="coverUpload" class="file-input" type="file" accept="image/*"></label>
       <div class="actions"><button id="removeCoverBtn" type="button">移除當月封面圖</button></div>
       <p class="hint">封面圖為頂部 1/6 左右滿版矩形，Logo 與月份會一起反白壓在圖片上方，並依「目前選擇的年份與月份」獨立儲存；切換其他月份時會保留原圖。</p>
 
-      <label class="field"><span>上傳 Logo（自動嘗試去除白色背景，顯示 50% 透明度）</span><input id="logoUpload" class="file-input" type="file" accept="image/*"></label>
+      <label class="field"><span>上傳 Logo（自動嘗試去除白色背景）</span><input id="logoUpload" class="file-input" type="file" accept="image/*"></label>
       <div class="actions"><button id="resetLogoBtn" type="button">恢復範例 Logo</button><button id="hideLogoBtn" type="button">隱藏 Logo</button></div>
-      <p class="hint">適合白底、淺色背景的 Logo；有封面圖時會自動轉為純白反白顯示。</p>
-      <label class="field"><span>上傳刺青作品作為背景</span><input id="bgUpload" class="file-input" type="file" accept="image/*"></label>
-      <p class="hint" style="color:#b45b5b">⚠ 背景與封面圖片建議控制在 1 MB 以下，避免瀏覽器儲存空間不足。</p>
+      <p class="hint">適合白底、淺色背景的 Logo；有封面圖或使用深色主題時會自動轉為純白反白顯示。</p>
+      <p class="hint" style="color:#b45b5b">⚠ 封面圖片建議控制在 1 MB 以下，避免瀏覽器儲存空間不足。</p>
       <label class="field"><span>月曆下方警語（可自行修改）</span><input id="warningText" type="text" value="目前單日只接待一位客人 請見諒" maxlength="80"></label>
-      <div class="actions"><button id="refreshBgBtn" type="button">重新載入背景</button><button id="removeBgBtn" type="button">移除背景圖</button></div>
-      <div class="actions"><button id="exportJpgBtn" class="primary" type="button">下載 IG JPG（單張）</button><button id="exportSplitJpgBtn" type="button">下載 1:1 兩張圖</button><button id="printBtn" type="button">列印／另存 PDF</button></div>
+      <div class="actions"><button id="exportJpgBtn" class="primary" type="button">下載限動 JPG（9:16）</button><button id="printBtn" type="button">列印／另存 PDF</button></div>
       <div id="status" class="status" role="status" aria-live="polite" style="padding:10px 12px;background:#eef6fa;border-radius:8px;overflow-wrap:anywhere;"></div>
       <div class="actions"><button id="exportSettingsBtn" type="button">匯出設定備份</button><button id="importSettingsBtn" type="button">匯入設定備份</button></div>
       <input id="importSettingsFile" type="file" accept="application/json,.json" hidden>
-      <p class="hint">設定會在此瀏覽器自動儲存；「匯出設定備份」可另存 JSON，換裝置或清除瀏覽器資料前可用「匯入設定備份」還原。</p>
-      <p class="hint">「下載 IG JPG（單張）」會輸出目前預覽。若 1:1 月曆資訊太多，可按「下載 1:1 兩張圖」，拆成兩張正方形圖片：第 1 張顯示 1–15 日、第 2 張顯示 16 日至月底；每張會放大剩餘日期列的可用高度，避免月曆內容擠到右下角工作室名稱（各 2160 × 2160 px）。限動輸出為 2880 × 5120 px。若 JPG 匯出失敗，請改用 Chrome 開啟此 HTML 再試。</p>
-      <p class="hint">列印／另存 PDF 可保留列印版面；設定備份則可用 JSON 匯出與匯入。</p>
+      <p class="hint">設定會在此瀏覽器自動儲存，且完全相容舊版資料；「匯出設定備份」可另存 JSON，換裝置或清除瀏覽器資料前可用「匯入設定備份」還原。</p>
+      <p class="hint">限時動態輸出解析度為 2880 × 5120 px（9:16）。若 JPG 匯出失敗，請改用 Chrome 或 Safari 開啟此 HTML 再試。</p>
     </section>
     <section class="panel">
       <h2>時段操作方式</h2>
@@ -576,14 +808,10 @@ body { width: 100%; overflow-x: hidden; }
 
   <section class="preview-area">
     <div class="preview-toolbar no-print">
-      <h2>即時預覽</h2>
-      <div class="segmented" role="group" aria-label="切換輸出版型">
-        <button type="button" id="squareBtn" class="active" aria-pressed="true">貼文 1:1</button>
-        <button type="button" id="storyBtn" aria-pressed="false">限動 9:16</button>
-      </div>
+      <h2>即時預覽（IG 限時動態 9:16）</h2>
     </div>
     <div class="stage">
-      <article id="artboard" class="artboard" aria-label="預約月曆輸出預覽">
+      <article id="artboard" class="artboard story theme-ice-blue show-holidays" aria-label="預約月曆輸出預覽">
         <div class="art-cover-banner" id="artCoverBanner" aria-hidden="true">
           <img id="artCoverImg" class="art-cover-img" alt="">
           <div class="art-cover-scrim"></div>
@@ -598,20 +826,13 @@ body { width: 100%; overflow-x: hidden; }
               <th scope="col">日</th><th scope="col">一</th><th scope="col">二</th>
               <th scope="col">三</th><th scope="col">四</th><th scope="col">五</th><th scope="col">六</th>
             </tr></thead>
-            <tbody id="calendarBody">
-            <tr><td class="empty" aria-label="無日期"></td><td class="empty" aria-label="無日期"></td><td class="empty" aria-label="無日期"></td><td class="empty" aria-label="無日期"></td><td class="empty" aria-label="無日期"></td><td class="empty" aria-label="無日期"></td><td class="day-cell" data-day="1"><span class="day-number">1</span><div class="slots"></div></td></tr>
-            <tr><td class="day-cell" data-day="2"><span class="day-number">2</span><div class="slots"></div></td><td class="day-cell" data-day="3"><span class="day-number">3</span><div class="slots"></div></td><td class="day-cell" data-day="4"><span class="day-number">4</span><div class="slots"></div></td><td class="day-cell" data-day="5"><span class="day-number">5</span><div class="slots"></div></td><td class="day-cell" data-day="6"><span class="day-number">6</span><div class="slots"></div></td><td class="day-cell" data-day="7"><span class="day-number">7</span><div class="slots"></div></td><td class="day-cell" data-day="8"><span class="day-number">8</span><div class="slots"></div></td></tr>
-            <tr><td class="day-cell" data-day="9"><span class="day-number">9</span><div class="slots"></div></td><td class="day-cell" data-day="10"><span class="day-number">10</span><div class="slots"></div></td><td class="day-cell" data-day="11"><span class="day-number">11</span><div class="slots"></div></td><td class="day-cell" data-day="12"><span class="day-number">12</span><div class="slots"></div></td><td class="day-cell" data-day="13"><span class="day-number">13</span><div class="slots"></div></td><td class="day-cell" data-day="14"><span class="day-number">14</span><div class="slots"></div></td><td class="day-cell" data-day="15"><span class="day-number">15</span><div class="slots"></div></td></tr>
-            <tr><td class="day-cell" data-day="16"><span class="day-number">16</span><div class="slots"></div></td><td class="day-cell" data-day="17"><span class="day-number">17</span><div class="slots"></div></td><td class="day-cell" data-day="18"><span class="day-number">18</span><div class="slots"></div></td><td class="day-cell" data-day="19"><span class="day-number">19</span><div class="slots"></div></td><td class="day-cell" data-day="20"><span class="day-number">20</span><div class="slots"></div></td><td class="day-cell" data-day="21"><span class="day-number">21</span><div class="slots"></div></td><td class="day-cell" data-day="22"><span class="day-number">22</span><div class="slots"></div></td></tr>
-            <tr><td class="day-cell" data-day="23"><span class="day-number">23</span><div class="slots"></div></td><td class="day-cell" data-day="24"><span class="day-number">24</span><div class="slots"></div></td><td class="day-cell" data-day="25"><span class="day-number">25</span><div class="slots"></div></td><td class="day-cell" data-day="26"><span class="day-number">26</span><div class="slots"></div></td><td class="day-cell" data-day="27"><span class="day-number">27</span><div class="slots"></div></td><td class="day-cell" data-day="28"><span class="day-number">28</span><div class="slots"></div></td><td class="day-cell" data-day="29"><span class="day-number">29</span><div class="slots"></div></td></tr>
-            <tr><td class="day-cell" data-day="30"><span class="day-number">30</span><div class="slots"></div></td><td class="empty" aria-label="無日期"></td><td class="empty" aria-label="無日期"></td><td class="empty" aria-label="無日期"></td><td class="empty" aria-label="無日期"></td><td class="empty" aria-label="無日期"></td><td class="empty" aria-label="無日期"></td></tr>
-          </tbody>
+            <tbody id="calendarBody"></tbody>
           </table>
         </div>
-        <noscript><div class="hint" style="margin-top:10px;text-align:center">目前是靜態預覽：日期格可查看，但設定、切換月份與匯出功能需要用 Safari 開啟此 HTML。</div></noscript>
+        <noscript><div class="hint" style="margin-top:10px;text-align:center">目前是靜態預覽：日期格可查看，但設定、切換月份與匯出功能需要用瀏覽器開啟此 HTML。</div></noscript>
         <footer class="art-footer">• 預約請私訊小盒子  提供認領圖 / 客製想法 •</footer>
         <div class="art-footer art-warning" id="artWarningText">目前單日只接待一位客人 請見諒</div>
-        <div class="art-brand art-brand-bottom" id="artStudioName">i.tattoo.yu</div>
+        <div class="art-brand art-brand-bottom" id="artStudioName">@i.tattoo.yu</div>
       </article>
     </div>
   </section>
@@ -637,17 +858,193 @@ body { width: 100%; overflow-x: hidden; }
   var currentYear = 2026;
   var currentMonth = 11;
   var monthlyData = {};
-  var formatSelect = document.getElementById("formatSelect");
   var templateSelect = document.getElementById("templateSelect");
+  var colorThemeSelect = document.getElementById("colorThemeSelect");
+  var showHolidaysToggle = document.getElementById("showHolidaysToggle");
   var coverUpload = document.getElementById("coverUpload");
   var artCoverImg = document.getElementById("artCoverImg");
-  var bgUpload = document.getElementById("bgUpload");
   var logoUpload = document.getElementById("logoUpload");
   var artLogo = document.getElementById("artLogo");
   var defaultLogoSrc = artLogo.src;
   var currentLogoUrl = defaultLogoSrc;
   var currentCoverUrl = "";
-  var currentBackgroundUrl = "";
+
+  var themeBgColors = {
+    "ice-blue": "#f7fbfe",
+    "oatmeal": "#f6f1ea",
+    "sage": "#f1f5f1",
+    "rose-taupe": "#f8f2f3",
+    "ink-minimal": "#f6f6f5",
+    "obsidian": "#1e2329"
+  };
+
+  /* =========================================================
+     台灣節日資料庫（涵蓋 2025–2030 國定假日、農曆節日與節慶）
+     ========================================================= */
+  var taiwanHolidaysByYear = {
+    2025: {
+      "1-1": { name: "元旦", national: true },
+      "1-28": { name: "除夕", national: true },
+      "1-29": { name: "春節", national: true },
+      "1-30": { name: "初二", national: true },
+      "1-31": { name: "初三", national: true },
+      "2-14": { name: "情人節", national: false },
+      "2-28": { name: "和平紀念", national: true },
+      "4-3": { name: "兒童節補假", national: true },
+      "4-4": { name: "兒童節", national: true },
+      "4-5": { name: "清明節", national: true },
+      "5-1": { name: "勞動節", national: true },
+      "5-11": { name: "母親節", national: false },
+      "5-30": { name: "端午連假", national: true },
+      "5-31": { name: "端午節", national: true },
+      "8-8": { name: "父親節", national: false },
+      "8-29": { name: "七夕", national: false },
+      "9-28": { name: "教師節", national: true },
+      "10-6": { name: "中秋節", national: true },
+      "10-10": { name: "國慶日", national: true },
+      "10-25": { name: "光復節", national: true },
+      "12-25": { name: "行憲紀念", national: true }
+    },
+    2026: {
+      "1-1": { name: "元旦", national: true },
+      "2-14": { name: "情人節", national: false },
+      "2-16": { name: "除夕", national: true },
+      "2-17": { name: "春節", national: true },
+      "2-18": { name: "初二", national: true },
+      "2-19": { name: "初三", national: true },
+      "2-20": { name: "初四", national: true },
+      "2-27": { name: "和平補假", national: true },
+      "2-28": { name: "和平紀念", national: true },
+      "4-4": { name: "兒童節", national: true },
+      "4-5": { name: "清明節", national: true },
+      "4-6": { name: "清明補假", national: true },
+      "5-1": { name: "勞動節", national: true },
+      "5-10": { name: "母親節", national: false },
+      "6-19": { name: "端午節", national: true },
+      "8-8": { name: "父親節", national: false },
+      "8-19": { name: "七夕", national: false },
+      "9-25": { name: "中秋節", national: true },
+      "9-28": { name: "教師節", national: true },
+      "10-9": { name: "國慶補假", national: true },
+      "10-10": { name: "國慶日", national: true },
+      "10-25": { name: "光復節", national: true },
+      "10-26": { name: "光復補假", national: true },
+      "12-25": { name: "行憲紀念", national: true }
+    },
+    2027: {
+      "1-1": { name: "元旦", national: true },
+      "2-5": { name: "除夕", national: true },
+      "2-6": { name: "春節", national: true },
+      "2-7": { name: "初二", national: true },
+      "2-8": { name: "初三", national: true },
+      "2-9": { name: "春節補假", national: true },
+      "2-10": { name: "春節補假", national: true },
+      "2-14": { name: "情人節", national: false },
+      "2-28": { name: "和平紀念", national: true },
+      "3-1": { name: "和平補假", national: true },
+      "4-4": { name: "兒童節", national: true },
+      "4-5": { name: "清明節", national: true },
+      "5-1": { name: "勞動節", national: true },
+      "5-9": { name: "母親節", national: false },
+      "6-9": { name: "端午節", national: true },
+      "8-8": { name: "七夕父親節", national: false },
+      "9-15": { name: "中秋節", national: true },
+      "9-28": { name: "教師節", national: true },
+      "10-10": { name: "國慶日", national: true },
+      "10-11": { name: "國慶補假", national: true },
+      "10-25": { name: "光復節", national: true },
+      "12-25": { name: "行憲紀念", national: true }
+    },
+    2028: {
+      "1-1": { name: "元旦", national: true },
+      "1-25": { name: "除夕", national: true },
+      "1-26": { name: "春節", national: true },
+      "1-27": { name: "初二", national: true },
+      "1-28": { name: "初三", national: true },
+      "2-14": { name: "情人節", national: false },
+      "2-28": { name: "和平紀念", national: true },
+      "4-4": { name: "兒童清明", national: true },
+      "5-1": { name: "勞動節", national: true },
+      "5-14": { name: "母親節", national: false },
+      "5-28": { name: "端午節", national: true },
+      "8-8": { name: "父親節", national: false },
+      "8-26": { name: "七夕", national: false },
+      "9-28": { name: "教師節", national: true },
+      "10-3": { name: "中秋節", national: true },
+      "10-10": { name: "國慶日", national: true },
+      "10-25": { name: "光復節", national: true },
+      "12-25": { name: "行憲紀念", national: true }
+    },
+    2029: {
+      "1-1": { name: "元旦", national: true },
+      "2-12": { name: "除夕", national: true },
+      "2-13": { name: "春節", national: true },
+      "2-14": { name: "初二情人節", national: true },
+      "2-15": { name: "初三", national: true },
+      "2-28": { name: "和平紀念", national: true },
+      "4-4": { name: "兒童清明", national: true },
+      "5-1": { name: "勞動節", national: true },
+      "5-13": { name: "母親節", national: false },
+      "6-16": { name: "端午節", national: true },
+      "8-8": { name: "父親節", national: false },
+      "8-16": { name: "七夕", national: false },
+      "9-22": { name: "中秋節", national: true },
+      "9-28": { name: "教師節", national: true },
+      "10-10": { name: "國慶日", national: true },
+      "10-25": { name: "光復節", national: true },
+      "12-25": { name: "行憲紀念", national: true }
+    },
+    2030: {
+      "1-1": { name: "元旦", national: true },
+      "2-2": { name: "除夕", national: true },
+      "2-3": { name: "春節", national: true },
+      "2-4": { name: "初二", national: true },
+      "2-5": { name: "初三", national: true },
+      "2-14": { name: "情人節", national: false },
+      "2-28": { name: "和平紀念", national: true },
+      "4-4": { name: "兒童節", national: true },
+      "4-5": { name: "清明節", national: true },
+      "5-1": { name: "勞動節", national: true },
+      "5-12": { name: "母親節", national: false },
+      "6-5": { name: "端午節", national: true },
+      "8-5": { name: "七夕", national: false },
+      "8-8": { name: "父親節", national: false },
+      "9-12": { name: "中秋節", national: true },
+      "9-28": { name: "教師節", national: true },
+      "10-10": { name: "國慶日", national: true },
+      "10-25": { name: "光復節", national: true },
+      "12-25": { name: "行憲紀念", national: true }
+    }
+  };
+
+  var fixedSolarHolidays = {
+    "1-1": { name: "元旦", national: true },
+    "2-14": { name: "情人節", national: false },
+    "2-28": { name: "和平紀念", national: true },
+    "4-4": { name: "兒童節", national: true },
+    "4-5": { name: "清明節", national: true },
+    "5-1": { name: "勞動節", national: true },
+    "8-8": { name: "父親節", national: false },
+    "9-28": { name: "教師節", national: true },
+    "10-10": { name: "國慶日", national: true },
+    "10-25": { name: "光復節", national: true },
+    "12-25": { name: "行憲紀念", national: true }
+  };
+
+  function getTaiwanHoliday(year, month, day) {
+    var mdKey = month + "-" + day;
+    var yearMap = taiwanHolidaysByYear[year];
+    if (yearMap && yearMap[mdKey]) return yearMap[mdKey];
+    if (!yearMap && fixedSolarHolidays[mdKey]) return fixedSolarHolidays[mdKey];
+    /* 每年 5 月第二個星期日為母親節 */
+    if (month === 5) {
+      var dateObj = new Date(year, 4, day);
+      if (dateObj.getDay() === 0 && day >= 8 && day <= 14) {
+        return { name: "母親節", national: false };
+      }
+    }
+    return null;
+  }
 
   function applyCoverImage(url) {
     if (url && url.indexOf("data:image/") === 0) {
@@ -662,17 +1059,8 @@ body { width: 100%; overflow-x: hidden; }
     void artboard.offsetHeight;
   }
 
-  function applyBackgroundImage(url) {
-    if (url && url.indexOf("data:image/") === 0) {
-      artboard.style.setProperty("--custom-bg", 'url("' + url.replace(/"/g, '\"') + '")');
-      artboard.classList.add("has-bg");
-      void artboard.offsetHeight;
-    } else {
-      artboard.style.removeProperty("--custom-bg");
-      artboard.classList.remove("has-bg");
-    }
-  }
   var saveTimer = null;
+  /* 保留與舊版相同的 localStorage key，確保所有既有月份資料、劃除狀態、封面圖與 Logo 無縫延續 */
   var storageKey = "i_tattoo_yu_booking_calendar_blue_v1";
   var restoring = false;
 
@@ -695,7 +1083,7 @@ body { width: 100%; overflow-x: hidden; }
     var body = document.getElementById("calendarBody");
     body.textContent = "";
     var firstDay = new Date(currentYear, currentMonth - 1, 1).getDay();
-    var offset = firstDay; // Sunday first
+    var offset = firstDay;
     var days = new Date(currentYear, currentMonth, 0).getDate();
     var totalCells = Math.ceil((offset + days) / 7) * 7;
     for (var i = 0; i < totalCells; i += 7) {
@@ -713,9 +1101,19 @@ body { width: 100%; overflow-x: hidden; }
           var num = document.createElement("span");
           num.className = "day-number";
           num.textContent = String(day);
+          td.appendChild(num);
+
+          var holiday = getTaiwanHoliday(currentYear, currentMonth, day);
+          if (holiday) {
+            td.classList.add("has-holiday");
+            var hol = document.createElement("div");
+            hol.className = "day-holiday" + (holiday.national ? " is-national" : "");
+            hol.textContent = holiday.name;
+            td.appendChild(hol);
+          }
+
           var slots = document.createElement("div");
           slots.className = "slots";
-          td.appendChild(num);
           td.appendChild(slots);
         }
         tr.appendChild(td);
@@ -785,7 +1183,7 @@ body { width: 100%; overflow-x: hidden; }
       el.setAttribute("aria-checked", String(el.checked));
     });
     captureCurrentMonth();
-    status.textContent = "已切換至 " + currentYear + " 年 " + currentMonth + " 月；此月份資料與封面圖已獨立保存。";
+    status.textContent = "已切換至 " + currentYear + " 年 " + currentMonth + " 月；此月份資料、節日與封面圖已同步更新。";
     scheduleSave();
   }
 
@@ -838,30 +1236,53 @@ body { width: 100%; overflow-x: hidden; }
     void artboard.offsetWidth;
   }
 
-  function setFormat(value) {
-    var isStory = value === "story";
-    artboard.classList.toggle("story", isStory);
-    artboard.dataset.format = isStory ? "story" : "square";
-    artboard.style.aspectRatio = isStory ? "9 / 16" : "1 / 1";
-    artboard.style.height = "auto";
-    formatSelect.value = isStory ? "story" : "square";
-    document.getElementById("squareBtn").classList.toggle("active", !isStory);
-    document.getElementById("storyBtn").classList.toggle("active", isStory);
-    document.getElementById("squareBtn").setAttribute("aria-pressed", String(!isStory));
-    document.getElementById("storyBtn").setAttribute("aria-pressed", String(isStory));
+  function setTemplate(value) {
+    var templateClasses = [
+      "template-korean",
+      "template-circle-date",
+      "template-line-list",
+      "template-gray-blue",
+      "template-grid-topright",
+      "template-header-line",
+      "template-pure-minimal"
+    ];
+    templateClasses.forEach(function (name) { artboard.classList.remove(name); });
+    var allowedTemplates = [
+      "korean",
+      "circle-date",
+      "line-list",
+      "gray-blue",
+      "grid-topright",
+      "header-line",
+      "pure-minimal"
+    ];
+    /* 若舊版儲存曾選用已刪除的樣式2或樣式6，自動平滑切換為對應的新樣式 */
+    if (value === "square-grid") value = "grid-topright";
+    if (value === "editorial") value = "header-line";
+    if (allowedTemplates.indexOf(value) < 0) value = "circle-date";
+    artboard.classList.add("template-" + value);
+    artboard.dataset.template = value;
+    templateSelect.value = value;
     refreshPreviewLayout();
   }
 
-  function setTemplate(value) {
-    var templateClasses = ["template-korean", "template-square-grid", "template-circle-date",
-      "template-line-list", "template-gray-blue", "template-editorial"];
-    templateClasses.forEach(function (name) { artboard.classList.remove(name); });
-    var allowedTemplates = ["korean", "square-grid", "circle-date", "line-list", "gray-blue", "editorial"];
-    if (allowedTemplates.indexOf(value) < 0) value = "circle-date";
-    var className = "template-" + value;
-    artboard.classList.add(className);
-    artboard.dataset.template = value;
-    templateSelect.value = value;
+  function setColorTheme(value) {
+    var themeClasses = ["theme-ice-blue", "theme-oatmeal", "theme-sage", "theme-rose-taupe", "theme-ink-minimal", "theme-obsidian"];
+    themeClasses.forEach(function (name) { artboard.classList.remove(name); });
+    if (!themeBgColors[value]) value = "ice-blue";
+    artboard.classList.add("theme-" + value);
+    artboard.dataset.theme = value;
+    colorThemeSelect.value = value;
+    document.querySelectorAll(".theme-chip").forEach(function (chip) {
+      chip.classList.toggle("active", chip.dataset.theme === value);
+    });
+    refreshPreviewLayout();
+  }
+
+  function setShowHolidays(enabled) {
+    var isOn = Boolean(enabled);
+    artboard.classList.toggle("show-holidays", isOn);
+    showHolidaysToggle.checked = isOn;
     refreshPreviewLayout();
   }
 
@@ -889,18 +1310,28 @@ body { width: 100%; overflow-x: hidden; }
     document.getElementById("artWarningText").textContent = warningText.value;
     scheduleSave();
   });
-  formatSelect.addEventListener("change", function () {
-    setFormat(formatSelect.value);
-    status.textContent = formatSelect.value === "story" ? "預覽已更新為限動 9:16 版型。" : "預覽已更新為貼文 1:1 版型。";
-    scheduleSave();
-  });
   templateSelect.addEventListener("change", function () {
     setTemplate(templateSelect.value);
-    status.textContent = "下方預覽已更新為所選月曆視覺模板。";
+    status.textContent = "預覽已更新為所選月曆視覺模板。";
     scheduleSave();
   });
-  document.getElementById("squareBtn").addEventListener("click", function () { setFormat("square"); scheduleSave(); });
-  document.getElementById("storyBtn").addEventListener("click", function () { setFormat("story"); scheduleSave(); });
+  showHolidaysToggle.addEventListener("change", function () {
+    setShowHolidays(showHolidaysToggle.checked);
+    status.textContent = showHolidaysToggle.checked ? "已開啟台灣節日標示。" : "已隱藏台灣節日標示。";
+    scheduleSave();
+  });
+  colorThemeSelect.addEventListener("change", function () {
+    setColorTheme(colorThemeSelect.value);
+    status.textContent = "已套用整套文字底色配色。";
+    scheduleSave();
+  });
+  document.querySelectorAll(".theme-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      setColorTheme(chip.dataset.theme);
+      status.textContent = "已套用「" + chip.textContent.trim() + "」整套配色。";
+      scheduleSave();
+    });
+  });
   document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
 
   /* 封面圖上傳與移除（依月份獨立保存） */
@@ -1002,8 +1433,8 @@ body { width: 100%; overflow-x: hidden; }
         currentLogoUrl = processedUrl;
         artLogo.src = processedUrl;
         artLogo.style.display = "block";
-        artLogo.style.opacity = ".5";
-        status.textContent = "Logo 已載入，已嘗試去除白色背景並設定 50% 透明度。";
+        artLogo.style.opacity = "";
+        status.textContent = "Logo 已載入，已嘗試去除白色背景。";
         scheduleSave();
       });
     };
@@ -1016,7 +1447,7 @@ body { width: 100%; overflow-x: hidden; }
       currentLogoUrl = processedUrl;
       artLogo.src = processedUrl;
       artLogo.style.display = "block";
-      artLogo.style.opacity = ".5";
+      artLogo.style.opacity = "";
       status.textContent = "已恢復預設範例 Logo，並重新處理白色背景。";
       scheduleSave();
     });
@@ -1029,65 +1460,20 @@ body { width: 100%; overflow-x: hidden; }
     scheduleSave();
   });
 
-  bgUpload.addEventListener("change", function () {
-    var file = bgUpload.files && bgUpload.files[0];
-    if (!file) return;
-    if (!file.type || file.type.indexOf("image/") !== 0) {
-      status.textContent = "請選擇圖片檔案。";
-      bgUpload.value = "";
-      return;
-    }
-    var reader = new FileReader();
-    reader.onload = function (event) {
-      currentBackgroundUrl = String(event.target.result || "");
-      applyBackgroundImage(currentBackgroundUrl);
-      status.textContent = "背景圖片已載入並套用。";
-      scheduleSave();
-    };
-    reader.onerror = function () { status.textContent = "圖片讀取失敗，請重新選擇。"; };
-    reader.readAsDataURL(file);
-  });
-  document.getElementById("refreshBgBtn").addEventListener("click", function () {
-    if (currentBackgroundUrl && currentBackgroundUrl.indexOf("data:image/") === 0) {
-      applyBackgroundImage(currentBackgroundUrl);
-      status.textContent = "已重新套用背景圖片。";
-      scheduleSave();
-    } else if (bgUpload.files && bgUpload.files[0]) {
-      var file = bgUpload.files[0];
-      var reader = new FileReader();
-      reader.onload = function (event) {
-        currentBackgroundUrl = String(event.target.result || "");
-        applyBackgroundImage(currentBackgroundUrl);
-        status.textContent = "已重新載入並套用背景圖片。";
-        scheduleSave();
-      };
-      reader.onerror = function () { status.textContent = "背景圖片讀取失敗，請重新選擇圖片。"; };
-      reader.readAsDataURL(file);
-    } else {
-      status.textContent = "請先選擇「上傳刺青作品作為背景」，再按重新載入背景。";
-      bgUpload.focus();
-    }
-  });
-  document.getElementById("removeBgBtn").addEventListener("click", function () {
-    currentBackgroundUrl = "";
-    applyBackgroundImage("");
-    bgUpload.value = "";
-    status.textContent = "已移除自訂背景。";
-    scheduleSave();
-  });
-
   function getState() {
     captureCurrentMonth();
     return {
-      version: 3,
+      version: 5,
       year: currentYear,
       month: currentMonth,
       monthlyData: monthlyData,
       monthTitle: monthTitle.value,
       studioName: studioName.value,
       warningText: warningText.value,
-      format: formatSelect.value,
+      format: "story",
       template: templateSelect.value,
+      colorTheme: colorThemeSelect.value,
+      showHolidays: showHolidaysToggle.checked,
       timeA: timeA.value,
       timeB: timeB.value,
       timeC: timeC.value,
@@ -1096,8 +1482,7 @@ body { width: 100%; overflow-x: hidden; }
       datesC: datesC.value,
       crossedOut: Array.from(document.querySelectorAll(".slot input")).map(function (el, index) { return el.checked ? index : -1; }).filter(function (index) { return index >= 0; }),
       logo: currentLogoUrl,
-      logoHidden: artLogo.style.display === "none",
-      background: currentBackgroundUrl
+      logoHidden: artLogo.style.display === "none"
     };
   }
 
@@ -1151,23 +1536,18 @@ body { width: 100%; overflow-x: hidden; }
     document.getElementById("artStudioName").textContent = studioName.value.trim();
     warningText.value = state.warningText == null ? "目前單日只接待一位客人 請見諒" : state.warningText;
     document.getElementById("artWarningText").textContent = warningText.value;
-    setFormat(state.format === "story" ? "story" : "square");
-    var allowedTemplates = ["korean", "square-grid", "circle-date", "line-list", "gray-blue", "editorial"];
-    setTemplate(state.template === "korean" || allowedTemplates.indexOf(state.template) < 0 ? "circle-date" : state.template);
+
+    setTemplate(state.template || "circle-date");
+    setColorTheme(state.colorTheme || "ice-blue");
+    setShowHolidays(state.showHolidays == null ? true : state.showHolidays);
+
     if (state.logo && typeof state.logo === "string" && state.logo.indexOf("data:image/") === 0) {
       currentLogoUrl = state.logo;
       artLogo.src = state.logo;
     }
     artLogo.style.display = state.logoHidden ? "none" : "block";
-    artLogo.style.opacity = ".5";
-    currentBackgroundUrl = typeof state.background === "string" ? state.background : "";
-    if (currentBackgroundUrl.indexOf("data:image/") === 0) {
-      artboard.style.setProperty("--custom-bg", 'url("' + currentBackgroundUrl.replace(/"/g, '"') + '")');
-      artboard.classList.add("has-bg");
-    } else {
-      artboard.style.removeProperty("--custom-bg");
-      artboard.classList.remove("has-bg");
-    }
+    artLogo.style.opacity = "";
+
     restoring = false;
     deploy();
     var crossed = (currentMonthState && Array.isArray(currentMonthState.crossedOut))
@@ -1188,18 +1568,21 @@ body { width: 100%; overflow-x: hidden; }
       status.textContent = "JPG 匯出需要載入畫面轉圖元件，請確認網路連線後重新整理此頁，再試一次。";
       return;
     }
-    status.textContent = "正在依照預覽畫面製作 JPG，請稍候……";
-    var isStory = formatSelect.value === "story";
-    var W = isStory ? 2880 : 2160, H = isStory ? 5120 : 2160;
+    status.textContent = "正在依照預覽畫面製作限動 JPG（9:16），請稍候……";
+    var W = 2880, H = 5120;
     var target = document.getElementById("artboard");
     try {
       var rect = target.getBoundingClientRect();
       var sourceWidth = Math.max(1, Math.round(rect.width));
       var sourceHeight = Math.max(1, Math.round(rect.height));
       var hasCover = artboard.classList.contains("has-cover");
-      var whiteLogoUrl = hasCover ? await createWhiteLogoDataUrl(currentLogoUrl) : "";
+      var isDarkTheme = colorThemeSelect.value === "obsidian";
+      var needWhiteLogo = hasCover || isDarkTheme;
+      var whiteLogoUrl = needWhiteLogo ? await createWhiteLogoDataUrl(currentLogoUrl) : "";
+      var activeBg = themeBgColors[colorThemeSelect.value] || "#f7fbfe";
+
       var rendered = await window.html2canvas(target, {
-        backgroundColor: null,
+        backgroundColor: activeBg,
         scale: 4,
         useCORS: true,
         allowTaint: false,
@@ -1215,12 +1598,12 @@ body { width: 100%; overflow-x: hidden; }
             cloned.style.height = sourceHeight + "px";
             cloned.style.maxWidth = "none";
             cloned.style.transform = "none";
-            if (hasCover && whiteLogoUrl) {
+            if (needWhiteLogo && whiteLogoUrl) {
               var clonedLogo = clonedDoc.getElementById("artLogo");
               if (clonedLogo) {
                 clonedLogo.src = whiteLogoUrl;
                 clonedLogo.style.filter = "none";
-                clonedLogo.style.opacity = "0.96";
+                clonedLogo.style.opacity = hasCover ? "0.96" : "0.85";
               }
             }
           }
@@ -1230,7 +1613,7 @@ body { width: 100%; overflow-x: hidden; }
       canvas.width = W; canvas.height = H;
       var ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("瀏覽器無法建立畫布");
-      ctx.fillStyle = "#f4f7f9";
+      ctx.fillStyle = activeBg;
       ctx.fillRect(0, 0, W, H);
       ctx.drawImage(rendered, 0, 0, rendered.width, rendered.height, 0, 0, W, H);
       var blob = await new Promise(function(resolve) { canvas.toBlob(resolve, "image/jpeg", 0.96); });
@@ -1238,128 +1621,13 @@ body { width: 100%; overflow-x: hidden; }
       if (lastJpgUrl) URL.revokeObjectURL(lastJpgUrl);
       lastJpgUrl = URL.createObjectURL(blob);
       var year = yearSelect.value || currentYear, month = String(monthSelect.value || currentMonth).padStart(2, "0");
-      var filename = "i-tattoo-yu-booking-" + year + "-" + month + (isStory ? "-story" : "-post") + ".jpg";
+      var filename = "i-tattoo-yu-booking-" + year + "-" + month + "-story.jpg";
       status.textContent = "JPG 已製作完成（" + W + " × " + H + " px）。若沒有自動下載，請點此： ";
       var a = document.createElement("a"); a.href = lastJpgUrl; a.download = filename; a.textContent = "下載 JPG";
       a.style.fontWeight = "700"; a.style.textDecoration = "underline"; a.style.color = "#2F77E0"; status.appendChild(a);
       try { a.click(); } catch (e) {}
     } catch (err) {
       status.textContent = "JPG 匯出失敗：" + (err && err.message ? err.message : "無法擷取預覽畫面");
-    }
-  });
-
-  document.getElementById("exportSplitJpgBtn").addEventListener("click", async function () {
-    saveNow(false);
-    if (formatSelect.value !== "square") {
-      status.textContent = "請先切換到「貼文 1:1」，再下載分成兩張的版本。";
-      return;
-    }
-    if (typeof window.html2canvas !== "function") {
-      status.textContent = "JPG 匯出需要載入畫面轉圖元件，請確認網路連線後重新整理此頁，再試一次。";
-      return;
-    }
-    var target = document.getElementById("artboard");
-    var rect = target.getBoundingClientRect();
-    var sourceWidth = Math.max(1, Math.round(rect.width));
-    var sourceHeight = Math.max(1, Math.round(rect.height));
-    var hasCover = artboard.classList.contains("has-cover");
-    var whiteLogoUrl = hasCover ? await createWhiteLogoDataUrl(currentLogoUrl) : "";
-    var W = 2160, H = 2160;
-    var year = yearSelect.value || currentYear;
-    var month = String(monthSelect.value || currentMonth).padStart(2, "0");
-    var links = [];
-    status.textContent = "正在製作 1:1 兩張圖片，請稍候……";
-    try {
-      for (var part = 0; part < 2; part++) {
-        var minDay = part === 0 ? 1 : 16;
-        var maxDay = part === 0 ? 15 : 31;
-        var clone = target.cloneNode(true);
-        clone.id = "artboard";
-        clone.style.position = "fixed";
-        clone.style.left = "-12000px";
-        clone.style.top = "0";
-        clone.style.width = sourceWidth + "px";
-        clone.style.height = sourceHeight + "px";
-        clone.style.maxWidth = "none";
-        clone.style.transform = "none";
-        clone.style.aspectRatio = "auto";
-        clone.style.visibility = "visible";
-        if (hasCover && whiteLogoUrl) {
-          var clonedLogo = clone.querySelector("#artLogo");
-          if (clonedLogo) {
-            clonedLogo.src = whiteLogoUrl;
-            clonedLogo.style.filter = "none";
-            clonedLogo.style.opacity = "0.96";
-          }
-        }
-        var rows = Array.from(clone.querySelectorAll("#calendarBody tr"));
-        var visibleRows = [];
-        rows.forEach(function (row) {
-          var hasIncludedDay = false;
-          row.querySelectorAll("td").forEach(function (cell) {
-            var day = Number(cell.dataset.day || 0);
-            if (day >= minDay && day <= maxDay) {
-              hasIncludedDay = true;
-            } else if (day) {
-              cell.querySelectorAll(".day-number, .slots").forEach(function (el) { el.remove(); });
-              cell.classList.remove("open-day");
-              cell.removeAttribute("data-day");
-              cell.setAttribute("aria-label", "此張未顯示的日期");
-            }
-          });
-          if (!hasIncludedDay) {
-            row.style.display = "none";
-          } else {
-            visibleRows.push(row);
-          }
-        });
-        var rowHeight = 93 / Math.max(1, visibleRows.length);
-        visibleRows.forEach(function (row) {
-          row.style.height = rowHeight + "%";
-          row.querySelectorAll("td").forEach(function (cell) { cell.style.height = "100%"; });
-        });
-        var splitTable = clone.querySelector("#calendarTable");
-        if (splitTable) {
-          splitTable.style.height = "100%";
-          splitTable.style.tableLayout = "fixed";
-        }
-        document.body.appendChild(clone);
-        try {
-          var rendered = await window.html2canvas(clone, {
-            backgroundColor: null, scale: 4, useCORS: true, allowTaint: false, logging: false,
-            width: sourceWidth, height: sourceHeight,
-            windowWidth: Math.max(document.documentElement.clientWidth, sourceWidth),
-            windowHeight: Math.max(document.documentElement.clientHeight, sourceHeight)
-          });
-          var canvas = document.createElement("canvas");
-          canvas.width = W; canvas.height = H;
-          var ctx = canvas.getContext("2d");
-          if (!ctx) throw new Error("瀏覽器無法建立畫布");
-          ctx.fillStyle = "#f4f7f9";
-          ctx.fillRect(0, 0, W, H);
-          ctx.drawImage(rendered, 0, 0, rendered.width, rendered.height, 0, 0, W, H);
-          var blob = await new Promise(function (resolve) { canvas.toBlob(resolve, "image/jpeg", 0.96); });
-          if (!blob || !blob.size) throw new Error("瀏覽器無法產生圖片檔");
-          links.push({ blob: blob, filename: "i-tattoo-yu-booking-" + year + "-" + month + "-post-part" + (part + 1) + ".jpg", label: part === 0 ? "下載第 1 張（1–15 日）" : "下載第 2 張（16 日至月底）" });
-        } finally {
-          clone.remove();
-        }
-      }
-      status.textContent = "兩張正方形 JPG 已製作完成（各 2160 × 2160 px），請分別點擊下載： ";
-      links.forEach(function (item) {
-        var url = URL.createObjectURL(item.blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = item.filename;
-        a.textContent = item.label;
-        a.style.fontWeight = "700";
-        a.style.textDecoration = "underline";
-        a.style.color = "#2F77E0";
-        a.style.marginRight = "12px";
-        status.appendChild(a);
-      });
-    } catch (err) {
-      status.textContent = "兩張圖片匯出失敗：" + (err && err.message ? err.message : "無法擷取預覽畫面");
     }
   });
 
@@ -1399,16 +1667,17 @@ body { width: 100%; overflow-x: hidden; }
   var savedState = null;
   try { savedState = JSON.parse(localStorage.getItem(storageKey) || "null"); } catch (err) {}
   if (savedState) {
-    try { applyState(savedState); status.textContent = "已載入上次自動儲存的設定。"; }
-    catch (err) { deploy(); setFormat("square"); setTemplate("circle-date"); }
+    try { applyState(savedState); status.textContent = "已載入上次自動儲存的設定（完整保留所有月份資料）。"; }
+    catch (err) { deploy(); setTemplate("circle-date"); setColorTheme("ice-blue"); setShowHolidays(true); }
   } else {
     renderCalendar();
     removeNearWhiteBackground(defaultLogoSrc, function (processedUrl) {
       currentLogoUrl = processedUrl;
       artLogo.src = processedUrl;
       deploy();
-      setFormat("square");
       setTemplate("circle-date");
+      setColorTheme("ice-blue");
+      setShowHolidays(true);
       scheduleSave();
     });
   }
