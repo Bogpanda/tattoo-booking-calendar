@@ -85,7 +85,7 @@
     width: min(100%, 430px); max-width: 100%; aspect-ratio: 9 / 16;
     background: var(--art-bg); color: var(--art-ink);
     box-shadow: 0 12px 38px rgba(47,91,135,.11);
-    padding: 6.2% 7% 11.5%; display: flex; flex-direction: column;
+    padding: 9.2% 7% 11.0%; display: flex; flex-direction: column;
   }
   .artboard::after {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -273,19 +273,19 @@
     text-align: center;
     flex: 0 0 auto;
     line-height: 0;
-    margin-top: 0.6%;
-    margin-bottom: -1.4%;
+    margin-top: 2.4%;
+    margin-bottom: -1.2%;
   }
   .art-brand { font: italic clamp(19px, 3vw, 30px)/1.1 "Times New Roman", Georgia, serif; letter-spacing: .06em; }
   .art-month {
-    margin: 0 0 4.6%;
+    margin: 0 0 6.4%;
     text-align: center;
     font: 500 clamp(21px, 4.9vw, 30px)/1.1 "Times New Roman", Georgia, serif;
     letter-spacing: .09em;
     color: var(--art-title);
   }
 
-  /* 有封面圖時：Logo 縮小並置於較矮的封面中段上方、月份緊接壓在下方，整體略往上移 */
+  /* 有封面圖時：Logo 縮小並置於封面中段上方、月份緊接壓在下方，並加大封面與月曆間的上方留白 */
   .artboard.has-cover { padding-top: 0 !important; }
   .artboard.story.has-cover .art-top {
     height: 11.0%;
@@ -310,7 +310,7 @@
     align-items: flex-start;
     justify-content: center;
     padding-top: 0;
-    margin: -0.4% 0 4.5% 0 !important;
+    margin: -0.4% 0 7.4% 0 !important;
     font-size: clamp(22px, 5.1vw, 31px);
     letter-spacing: .09em;
     color: #ffffff !important;
@@ -324,7 +324,7 @@
     opacity: .85;
   }
 
-  .calendar-wrap { flex: 1 1 auto; min-height: 0; width: 82%; margin-inline: auto; display: flex; }
+  .calendar-wrap { flex: 1 1 auto; min-height: 0; max-height: 54.5%; width: 78%; margin-inline: auto; display: flex; }
   table.calendar {
     width: 100%; height: 100%; table-layout: fixed; border-collapse: collapse; border-spacing: 0;
     border: 1px solid var(--art-line); background: var(--art-table-bg);
@@ -677,10 +677,10 @@
       aspect-ratio: 9 / 16;
       height: auto;
       align-self: center;
-      padding: 6% 5% 11%;
+      padding: 9% 5% 10.5%;
     }
     .artboard.story.has-cover { padding-top: 0 !important; }
-    .calendar-wrap { flex: 1 1 auto; min-height: 0; width: 82%; margin-inline: auto; }
+    .calendar-wrap { flex: 1 1 auto; min-height: 0; max-height: 54.5%; width: 78%; margin-inline: auto; }
     .calendar th { font-size: clamp(8px, 2.2vw, 11px); }
     .day-number { font-size: clamp(10px, 3vw, 13px); }
     .slots { gap: 2px; padding: 2px 1px; }
