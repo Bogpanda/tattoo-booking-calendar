@@ -85,7 +85,7 @@
     width: min(100%, 430px); max-width: 100%; aspect-ratio: 9 / 16;
     background: var(--art-bg); color: var(--art-ink);
     box-shadow: 0 12px 38px rgba(47,91,135,.11);
-    padding: 7.5% 7% 6%; display: flex; flex-direction: column;
+    padding: 8.5% 7% 8%; display: flex; flex-direction: column;
   }
   .artboard::after {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -278,14 +278,14 @@
   }
   .art-brand { font: italic clamp(19px, 3vw, 30px)/1.1 "Times New Roman", Georgia, serif; letter-spacing: .06em; }
   .art-month {
-    margin: 0 0 4.6%;
+    margin: 0 0 6.4%;
     text-align: center;
     font: 500 clamp(22px, 5.2vw, 32px)/1.1 "Times New Roman", Georgia, serif;
     letter-spacing: .09em;
     color: var(--art-title);
   }
 
-  /* 有封面圖時：依附圖比例，Logo 置於封面中段上方、月份緊接壓在下方 */
+  /* 有封面圖時：依附圖比例，Logo 置於封面中段上方、月份緊接壓在下方，並與下方月曆保留呼吸空間 */
   .artboard.has-cover { padding-top: 0 !important; }
   .artboard.story.has-cover .art-top {
     height: 13.6%;
@@ -310,7 +310,7 @@
     align-items: flex-start;
     justify-content: center;
     padding-top: 0;
-    margin: -0.6% 0 4.2% 0 !important;
+    margin: -0.6% 0 6.0% 0 !important;
     font-size: clamp(23px, 5.5vw, 33px);
     letter-spacing: .09em;
     color: #ffffff !important;
@@ -393,12 +393,12 @@
   .calendar td.empty { background: var(--art-empty-bg); }
 
   .art-footer {
-    text-align: center; padding-top: 5%; font-size: clamp(9px, 2.4vw, 12px);
-    line-height: 1.6; letter-spacing: .03em; color: var(--art-muted); flex: 0 0 auto;
+    text-align: center; padding-top: 2.6%; font-size: clamp(9px, 2.4vw, 12px);
+    line-height: 1.55; letter-spacing: .03em; color: var(--art-muted); flex: 0 0 auto;
   }
-  .art-warning { padding-top: 1%; font-size: clamp(8px, 2vw, 10px); color: var(--art-muted); opacity: .92; }
+  .art-warning { padding-top: 0.7%; font-size: clamp(8px, 2vw, 10px); color: var(--art-muted); opacity: .92; }
   .art-brand-bottom {
-    flex: 0 0 auto; margin-top: 2%; text-align: center;
+    flex: 0 0 auto; margin-top: 1.4%; margin-bottom: 1.2%; text-align: center;
     font-size: clamp(12px, 2.8vw, 16px); letter-spacing: .05em;
     color: var(--art-muted); opacity: .92;
   }
@@ -1622,36 +1622,9 @@
             cloned.style.height = sourceHeight + "px";
             cloned.style.maxWidth = "none";
             cloned.style.transform = "none";
-            var clonedTop = clonedDoc.querySelector(".art-top");
-            if (clonedTop) {
-              clonedTop.style.position = "relative";
-              clonedTop.style.zIndex = "5";
-            }
-            var clonedMonth = clonedDoc.getElementById("artMonth");
-            if (clonedMonth) {
-              clonedMonth.style.position = "relative";
-              clonedMonth.style.zIndex = "5";
-            }
+            /* 隱藏複製 DOM 中的 Logo，改由下方高解析 Canvas 精準疊繪，避免 html2canvas 漏繪或重複殘影 */
             var clonedLogo = clonedDoc.getElementById("artLogo");
-            if (clonedLogo) {
-              if (!logoVisible) {
-                clonedLogo.style.display = "none";
-              } else {
-                if (exportLogoUrl) clonedLogo.src = exportLogoUrl;
-                clonedLogo.style.display = "block";
-                clonedLogo.style.visibility = "visible";
-                clonedLogo.style.position = "relative";
-                clonedLogo.style.zIndex = "6";
-                clonedLogo.style.filter = "none";
-                clonedLogo.style.opacity = hasCover ? "0.96" : (isDarkTheme ? "0.85" : "0.55");
-                if (logoRect && logoRect.width > 0 && logoRect.height > 0) {
-                  clonedLogo.style.width = Math.round(logoRect.width) + "px";
-                  clonedLogo.style.height = Math.round(logoRect.height) + "px";
-                  clonedLogo.style.maxWidth = "none";
-                  clonedLogo.style.maxHeight = "none";
-                }
-              }
-            }
+            if (clonedLogo) clonedLogo.style.visibility = "hidden";
           }
         }
       });
@@ -1662,6 +1635,28 @@
       ctx.fillStyle = activeBg;
       ctx.fillRect(0, 0, W, H);
       ctx.drawImage(rendered, 0, 0, rendered.width, rendered.height, 0, 0, W, H);
+
+      /* 直接在 2880 × 5120 主畫布上依預覽精準比例疊繪 Logo，確保 100% 清晰顯示不遺失 */
+      if (logoVisible && exportLogoUrl && logoRect && logoRect.width > 0 && logoRect.height > 0) {
+        var logoBitmap = await new Promise(function (resolve) {
+          var img = new Image();
+          img.onload = function () { resolve(img); };
+          img.onerror = function () { resolve(null); };
+          img.src = exportLogoUrl;
+        });
+        if (logoBitmap) {
+          var scaleX = W / sourceWidth;
+          var scaleY = H / sourceHeight;
+          var drawX = (logoRect.left - rect.left) * scaleX;
+          var drawY = (logoRect.top - rect.top) * scaleY;
+          var drawW = logoRect.width * scaleX;
+          var drawH = logoRect.height * scaleY;
+          ctx.save();
+          ctx.globalAlpha = hasCover ? 0.96 : (isDarkTheme ? 0.85 : 0.55);
+          ctx.drawImage(logoBitmap, drawX, drawY, drawW, drawH);
+          ctx.restore();
+        }
+      }
       var blob = await new Promise(function(resolve) { canvas.toBlob(resolve, "image/jpeg", 0.96); });
       if (!blob || !blob.size) throw new Error("瀏覽器無法產生圖片檔");
       if (lastJpgUrl) URL.revokeObjectURL(lastJpgUrl);
