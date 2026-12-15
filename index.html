@@ -85,7 +85,7 @@
     width: min(100%, 430px); max-width: 100%; aspect-ratio: 9 / 16;
     background: var(--art-bg); color: var(--art-ink);
     box-shadow: 0 12px 38px rgba(47,91,135,.11);
-    padding: 8.5% 7% 8%; display: flex; flex-direction: column;
+    padding: 6.2% 7% 11.5%; display: flex; flex-direction: column;
   }
   .artboard::after {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -244,14 +244,14 @@
     --art-holiday-pill-text: #f7e4a8;
   }
 
-  /* 滿版封面區塊：貼齊畫布最上緣、左右滿版，依附圖比例佔畫布高度 19.5% */
+  /* 滿版封面區塊：貼齊畫布最上緣、左右滿版，略微收矮為 16.2% 讓整體視覺更集中 */
   .art-cover-banner {
     position: absolute !important;
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
-    height: 19.5% !important;
+    height: 16.2% !important;
     margin: 0 !important;
     padding: 0 !important;
     z-index: 2;
@@ -273,22 +273,22 @@
     text-align: center;
     flex: 0 0 auto;
     line-height: 0;
-    margin-top: 1.8%;
-    margin-bottom: -1.6%;
+    margin-top: 0.6%;
+    margin-bottom: -1.4%;
   }
   .art-brand { font: italic clamp(19px, 3vw, 30px)/1.1 "Times New Roman", Georgia, serif; letter-spacing: .06em; }
   .art-month {
-    margin: 0 0 6.4%;
+    margin: 0 0 4.6%;
     text-align: center;
-    font: 500 clamp(22px, 5.2vw, 32px)/1.1 "Times New Roman", Georgia, serif;
+    font: 500 clamp(21px, 4.9vw, 30px)/1.1 "Times New Roman", Georgia, serif;
     letter-spacing: .09em;
     color: var(--art-title);
   }
 
-  /* 有封面圖時：依附圖比例，Logo 置於封面中段上方、月份緊接壓在下方，並與下方月曆保留呼吸空間 */
+  /* 有封面圖時：Logo 縮小並置於較矮的封面中段上方、月份緊接壓在下方，整體略往上移 */
   .artboard.has-cover { padding-top: 0 !important; }
   .artboard.story.has-cover .art-top {
-    height: 13.6%;
+    height: 11.0%;
     margin-top: 0;
     margin-bottom: 0;
     display: flex;
@@ -297,21 +297,21 @@
     padding-bottom: 0;
   }
   .artboard.has-cover .art-logo {
-    max-width: 118px;
-    max-height: 78%;
+    max-width: 86px;
+    max-height: 74%;
     width: auto;
     height: auto;
     filter: brightness(0) invert(1);
     opacity: .96 !important;
   }
   .artboard.story.has-cover .art-month {
-    height: 5.9%;
+    height: 5.2%;
     display: flex;
     align-items: flex-start;
     justify-content: center;
     padding-top: 0;
-    margin: -0.6% 0 6.0% 0 !important;
-    font-size: clamp(23px, 5.5vw, 33px);
+    margin: -0.4% 0 4.5% 0 !important;
+    font-size: clamp(22px, 5.1vw, 31px);
     letter-spacing: .09em;
     color: #ffffff !important;
     text-shadow: 0 2px 12px rgba(15, 25, 36, .48);
@@ -393,19 +393,19 @@
   .calendar td.empty { background: var(--art-empty-bg); }
 
   .art-footer {
-    text-align: center; padding-top: 2.6%; font-size: clamp(9px, 2.4vw, 12px);
-    line-height: 1.55; letter-spacing: .03em; color: var(--art-muted); flex: 0 0 auto;
+    text-align: center; padding-top: 2.2%; font-size: clamp(9px, 2.4vw, 12px);
+    line-height: 1.5; letter-spacing: .03em; color: var(--art-muted); flex: 0 0 auto;
   }
-  .art-warning { padding-top: 0.7%; font-size: clamp(8px, 2vw, 10px); color: var(--art-muted); opacity: .92; }
+  .art-warning { padding-top: 0.6%; font-size: clamp(8px, 2vw, 10px); color: var(--art-muted); opacity: .92; }
   .art-brand-bottom {
-    flex: 0 0 auto; margin-top: 1.4%; margin-bottom: 1.2%; text-align: center;
+    flex: 0 0 auto; margin-top: 1.2%; margin-bottom: 0; text-align: center;
     font-size: clamp(12px, 2.8vw, 16px); letter-spacing: .05em;
     color: var(--art-muted); opacity: .92;
   }
 
   .art-logo {
     display: block; width: auto; height: auto;
-    max-width: 84px; max-height: 66px;
+    max-width: 68px; max-height: 54px;
     object-fit: contain; margin: 0 auto; opacity: .5;
   }
 
@@ -677,7 +677,7 @@
       aspect-ratio: 9 / 16;
       height: auto;
       align-self: center;
-      padding: 7% 5% 5%;
+      padding: 6% 5% 11%;
     }
     .artboard.story.has-cover { padding-top: 0 !important; }
     .calendar-wrap { flex: 1 1 auto; min-height: 0; width: 82%; margin-inline: auto; }
